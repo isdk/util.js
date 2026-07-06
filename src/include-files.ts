@@ -1,10 +1,30 @@
+/**
+ * Default glob patterns for matching common text-based source files.
+ *
+ * Covers:
+ * - JavaScript/TypeScript variants (`*.js`, `*.ts`, `*.jsx`, `*.tsx`, `*.mjs`, `*.mts`)
+ * - Documentation and config (`*.md`, `*.yaml`, `*.yml`, `*.json`, `*.xml`, `*.html`)
+ * - Scripting languages (`*.sh`, `*.py`, `*.rb`, `*.php`)
+ * - Compiled languages (`*.go`, `*.java`, `*.c`, `*.cpp`, `*.rs`, `*.zig`)
+ * - Stylesheets (`*.css`, `*.scss`, `*.less`, `*.sass`)
+ * - Other text (`*.txt`, `*.ini`, `*.bat`)
+ */
 export const DefaultAllTextFiles = [
   '**/*.((j|t)s?(x)|m(j|t)s)?(x)',
   '**/*.(md|markdown|txt|?(x)htm?(l)|yaml|yml|xml|json|bat|sh|bash|zsh|ini|css|scss|less|sass|py|rb|php|go|java|c|cpp|h|hpp|hxx|rust|zig)',
 ]
 
+/**
+ * Options specifying file inclusion and exclusion patterns.
+ */
 export interface IncludeFiles {
+  /**
+   * Glob patterns for files to include.
+   */
   include?: string[]
+  /**
+   * Glob patterns for files to exclude.
+   */
   exclude?: string[]
 }
 

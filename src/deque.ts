@@ -26,14 +26,51 @@ function getCapacity(capacity: number = 0) {
   return pow2AtLeast(Math.min(Math.max(16, capacity), 1073741824))
 }
 
-// Deque is based on https://github.com/petkaantonov/deque/blob/master/js/deque.js
-// Released under the MIT License: https://github.com/petkaantonov/deque/blob/6ef4b6400ad3ba82853fdcc6531a38eb4f78c18c/LICENSE
+/**
+ * A double-ended queue (deque) implementation using a circular buffer.
+ *
+ * Supports adding and removing elements from both ends with O(1) time complexity.
+ * Uses a power-of-2 circular buffer internally for efficient wrap-around operations.
+ *
+ * Based on https://github.com/petkaantonov/deque (MIT License).
+ *
+ * @typeParam T - The type of elements stored in the deque.
+ *
+ * @example
+ * ```ts
+ * const deque = new Deque<number>([1, 2, 3]);
+ * deque.push(4);
+ * console.log(deque.shift()); // 1
+ * console.log(deque.pop());    // 4
+ * console.log(deque.size);     // 2
+ * ```
+ */
 export class Deque<T = any> extends Array<T> {
   private _capacity: number
   private _length: number
   private _front: number
   private _disableAutoResize?: boolean
 
+  /**
+   * Creates a new Deque instance.
+   *
+   * @param capacity - Initial capacity (a power of 2 will be computed from this), or an array of initial elements.
+   *                   Defaults to 16 if not provided.
+   * @param disableAutoResize - When `true`, disables automatic resizing when the deque exceeds capacity.
+   *                            Use with caution — exceeding capacity without auto-resize will silently drop elements.
+   *
+   * @example
+   * ```ts
+   * // Empty deque with default capacity
+   * const empty = new Deque<number>();
+   *
+   * // Deque initialized with elements
+   * const withItems = new Deque([1, 2, 3]);
+   *
+   * // Deque with custom capacity, no auto-resize
+   * const fixed = new Deque<number>(64, true);
+   * ```
+   */
   constructor(capacity?: number | T[], disableAutoResize?: boolean) {
     if (Array.isArray(capacity)) {
       super(...capacity)
@@ -49,6 +86,20 @@ export class Deque<T = any> extends Array<T> {
     this._disableAutoResize = disableAutoResize
   }
 
+  /**
+   * Adds an element to the back of the deque.
+   *
+   * @param item - The element to add.
+   * @returns The index at which the element was stored in the underlying buffer.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque<number>();
+   * deque.push(10);
+   * deque.push(20);
+   * console.log(deque.size); // 2
+   * ```
+   */
   push(item: T): number {
     let length = this._length
 
@@ -62,6 +113,20 @@ export class Deque<T = any> extends Array<T> {
     return i
   }
 
+  /**
+   * Adds an element to the front of the deque.
+   *
+   * @param item - The element to add.
+   * @returns The index at which the element was stored in the underlying buffer.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque<number>();
+   * deque.unshift(10);
+   * deque.unshift(20);
+   * console.log(deque.shift()); // 20 (last unshifted)
+   * ```
+   */
   unshift(item: T): number {
     let length = this._length
     this.checkCapacity(++length)
@@ -172,6 +237,21 @@ export class Deque<T = any> extends Array<T> {
     return this._length
   }
 
+  /**
+   * Retrieves an element by its logical index in the deque.
+   *
+   * @param index - The logical index. 0 represents the front element.
+   *                Supports negative indexing (-1 is the back element).
+   * @returns The element at the specified index, or `undefined` if out of bounds.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque([10, 20, 30]);
+   * console.log(deque.get(0));  // 10
+   * console.log(deque.get(-1)); // 30
+   * console.log(deque.get(5));  // undefined
+   * ```
+   */
   get(index: number): T | undefined {
     let result: T | undefined
     if (index === (index | 0)) {
@@ -187,6 +267,17 @@ export class Deque<T = any> extends Array<T> {
     return result
   }
 
+  /**
+   * Returns the element at the back of the deque without removing it.
+   *
+   * @returns The back element, or `undefined` if the deque is empty.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque([1, 2, 3]);
+   * console.log(deque.peekBack()); // 3
+   * ```
+   */
   peekBack() {
     const length = this._length
     if (length === 0) {
@@ -196,6 +287,17 @@ export class Deque<T = any> extends Array<T> {
     return this[index]
   }
 
+  /**
+   * Returns the element at the front of the deque without removing it.
+   *
+   * @returns The front element, or `undefined` if the deque is empty.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque([1, 2, 3]);
+   * console.log(deque.peekFront()); // 1
+   * ```
+   */
   peekFront() {
     if (this._length === 0) {
       return undefined
@@ -203,6 +305,19 @@ export class Deque<T = any> extends Array<T> {
     return this[this._front]
   }
 
+  /**
+   * Removes all elements from the deque.
+   *
+   * After calling `clear()`, the deque is empty (`size === 0`) and the internal buffer
+   * is zeroed out to allow garbage collection of the previously stored elements.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque([1, 2, 3]);
+   * deque.clear();
+   * console.log(deque.isEmpty()); // true
+   * ```
+   */
   clear() {
     const len = this._length
     const front = this._front
@@ -214,6 +329,19 @@ export class Deque<T = any> extends Array<T> {
     this._front = 0
   }
 
+  /**
+   * Checks whether the deque has no elements.
+   *
+   * @returns `true` if the deque is empty, `false` otherwise.
+   *
+   * @example
+   * ```ts
+   * const deque = new Deque<number>();
+   * console.log(deque.isEmpty()); // true
+   * deque.push(1);
+   * console.log(deque.isEmpty()); // false
+   * ```
+   */
   isEmpty() {
     return this._length === 0
   }

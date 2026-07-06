@@ -15,10 +15,28 @@ function parseJson(content: string) {
 
 // export { LoadConfigFile as ConfigFile }
 
+/**
+ * A function that serializes a configuration object into a string.
+ * @param content - The configuration object to serialize.
+ * @returns The string representation of the configuration.
+ */
 export type StringifyFunc = (content: any) => string
 
+/**
+ * Options for loading or saving configuration files.
+ */
 export interface LoadConfigFileOptions {
+  /**
+   * The number of extension levels to consider when resolving the file.
+   * For example, with `extLevel: 2`, a filename `config.tar.gz` would match
+   * both `.tar.gz` and `.gz` extensions.
+   * Defaults to 1.
+   */
   extLevel?: number
+  /**
+   * An optional external file path to load if the primary config file is not found.
+   * If the path is relative, it is resolved relative to the directory of the primary filename.
+   */
   externalFile?: string
 }
 

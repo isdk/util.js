@@ -18,15 +18,20 @@ export async function sleep(ms: number): Promise<void> {
  * and scheduled tasks to run before continuing.
  *
  * @remarks
- * This method creates a microtask checkpoint using `setImmediate`, which helps:
+ * This method creates a microtask checkpoint using `setImmediate` (Node.js)
+ * or `setTimeout(fn, 0)` (browser fallback), which helps:
  * - Interleave CPU-intensive work with I/O events
  * - Prevent event loop blocking
  * - Maintain application responsiveness
  *
- * Particularly useful for breaking up long synchronous operations in Node.js.
+ * Particularly useful for breaking up long synchronous operations.
  */
 export async function yieldExec(): Promise<void> {
   return new Promise<void>((resolve) => {
-    setImmediate(resolve)
+    if (typeof setImmediate === 'function') {
+      setImmediate(resolve)
+    } else {
+      setTimeout(resolve, 0)
+    }
   })
 }

@@ -1,7 +1,18 @@
 import net from 'net'
 
+/**
+ * Options for finding an available port.
+ */
 export interface FindPortOptions {
+  /**
+   * The maximum number of port retries when the requested port is unavailable.
+   * Defaults to 10.
+   */
   retryCount?: number
+  /**
+   * The host address to bind to when checking port availability.
+   * If not specified, the server listens on all available interfaces.
+   */
   host?: string
 }
 

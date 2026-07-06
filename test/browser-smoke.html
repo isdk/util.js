@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>@isdk/util Browser Build Smoke Test</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; background: #0d1117; color: #e6edf3; }
+  h1 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; }
+  h2 { color: #8b949e; font-size: 1rem; margin-top: 1.5rem; }
+  .summary { font-size: 1.2rem; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-weight: 600; }
+  .pass { background: #1a3a2a; color: #3fb950; border: 1px solid #238636; }
+  .fail { background: #3a1a1a; color: #f85149; border: 1px solid #da3633; }
+  .results { list-style: none; padding: 0; }
+  .results li { padding: 0.5rem 0.75rem; margin: 0.25rem 0; border-radius: 6px; font-family: monospace; font-size: 0.9rem; }
+  .results .ok { background: #0d2818; color: #3fb950; border-left: 3px solid #238636; }
+  .results .fail { background: #281010; color: #f85149; border-left: 3px solid #da3633; }
+  .results .skip { background: #1c2128; color: #8b949e; border-left: 3px solid #30363d; }
+  code { background: #1c2128; padding: 0.15em 0.4em; border-radius: 4px; color: #f0e6d0; }
+  .detail { color: #8b949e; font-size: 0.85rem; margin-left: 0.5rem; }
+</style>
+</head>
+<body>
+  <h1>&#x1f50d; @isdk/util Browser Build Smoke Test</h1>
+  <div id="summary" class="summary">&#x23f3; Running tests&hellip;</div>
+  <h2>Test Results</h2>
+  <ul id="results" class="results"></ul>
+
+  <script type="module">
+    const resultsEl = document.getElementById('results')
+    const summaryEl = document.getElementById('summary')
+
+    let passed = 0
+    let failed = 0
+    let skipped = 0
+    let mod = null
+
+    function report(label, ok, detail) {
+      const li = document.createElement('li')
+      li.className = ok ? 'ok' : 'fail'
+      li.innerHTML = `${ok ? '&#x2705;' : '&#x274c;'} ${label} <span class="detail">${detail || ''}</span>`
+      resultsEl.appendChild(li)
+      if (ok) passed++; else failed++
+    }
+
+    function skip(label, reason) {
+      skipped++
+      const li = document.createElement('li')
+      li.className = 'skip'
+      li.innerHTML = `&#x23ed;&#xfe0f; ${label} <span class="detail">${reason || 'skipped'}</span>`
+      resultsEl.appendChild(li)
+    }
+
+    function test(label, fn) {
+      try {
+        const ok = fn()
+        report(label, ok)
+      } catch (e) {
+        report(label, false, `${e.message || e}`)
+        console.error(`[FAIL] ${label}:`, e)
+      }
+    }
+
+    function testAsync(label, fn) {
+      return fn()
+        .then(ok => report(label, ok))
+        .catch(e => {
+          report(label, false, `${e.message || e}`)
+          console.error(`[FAIL] ${label}:`, e)
+        })
+    }
+
+    // ── Module load ──
+    try {
+      mod = await import('/dist/browser.mjs')
+      report('Module loads', true, `exports ${Object.keys(mod).length} named symbols`)
+
+      // ============================================================
+      // 1. CORE UTILITIES: sleep, yieldExec
+      // ============================================================
+      test('sleep is a function', () => typeof mod.sleep === 'function')
+      test('yieldExec is a function', () => typeof mod.yieldExec === 'function')
+
+      await testAsync('sleep(50) waits ~50ms', async () => {
+        const t0 = performance.now()
+        await mod.sleep(50)
+        return performance.now() - t0 >= 40
+      })
+
+      // Edge: sleep(0) resolves quickly
+      await testAsync('sleep(0) resolves quickly', async () => {
+        const t0 = performance.now()
+        await mod.sleep(0)
+        return performance.now() - t0 < 50
+      })
+
+      // Edge: yieldExec actually yields
+      await testAsync('yieldExec resolves', async () => {
+        await mod.yieldExec()
+        return true
+      })
+
+      // ============================================================
+      // 2. DATA STRUCTURES: Deque, IntSet
+      // ============================================================
+      test('Deque is a class', () => typeof mod.Deque === 'function')
+      test('Deque push/pop/shift works', () => {
+        const dq = new mod.Deque()
+        dq.push('a')
+        dq.push('b')
+        return dq.pop() === 'b' && dq.shift() === 'a'
+      })
+
+      // Edge: Deque from array
+      test('Deque from array', () => {
+        const dq = new mod.Deque([1, 2, 3])
+        return dq.size === 3 && dq.pop() === 3 && dq.shift() === 1
+      })
+
+      // Edge: Deque empty operations return undefined
+      test('Deque pop empty returns undefined', () => {
+        const dq = new mod.Deque()
+        return dq.pop() === undefined
+      })
+      test('Deque shift empty returns undefined', () => {
+        const dq = new mod.Deque()
+        return dq.shift() === undefined
+      })
+      test('Deque peekFront/peekBack', () => {
+        const dq = new mod.Deque([1, 2, 3])
+        return dq.peekFront() === 1 && dq.peekBack() === 3
+      })
+      test('Deque peek empty returns undefined', () => {
+        const dq = new mod.Deque()
+        return dq.peekFront() === undefined && dq.peekBack() === undefined
+      })
+      test('Deque unshift works', () => {
+        const dq = new mod.Deque()
+        dq.unshift('a')
+        dq.unshift('b')
+        return dq.shift() === 'b' && dq.shift() === 'a'
+      })
+      test('Deque isEmpty', () => {
+        const dq = new mod.Deque()
+        return dq.isEmpty() && !new mod.Deque([1]).isEmpty()
+      })
+      test('Deque clear', () => {
+        const dq = new mod.Deque([1, 2, 3])
+        dq.clear()
+        return dq.isEmpty() && dq.size === 0
+      })
+
+      // Edge: Deque removeAt
+      test('Deque removeAt', () => {
+        const dq = new mod.Deque([1, 2, 3, 4, 5])
+        return dq.removeAt(2) === 3 && dq.size === 4
+      })
+      test('Deque removeAt invalid index', () => {
+        const dq = new mod.Deque([1])
+        return dq.removeAt(-1) === undefined && dq.removeAt(5) === undefined
+      })
+
+      // Edge: Deque with null values & skipNull
+      test('Deque pop/shift with skipNull', () => {
+        const dq = new mod.Deque([null, 1, null, 2])
+        return dq.pop(true) === 2 && dq.shift(true) === 1
+      })
+
+      // IntSet
+      test('IntSet is a class', () => typeof mod.IntSet === 'function')
+      test('IntSet add/has works', () => {
+        const s = new mod.IntSet()
+        s.add(1)
+        s.add(2)
+        return s.has(1) && s.has(2) && !s.has(3)
+      })
+      // Edge: IntSet flag=0 (first bit)
+      test('IntSet flag 0 works', () => {
+        const s = new mod.IntSet()
+        s.add(0)
+        return s.has(0)
+      })
+      // Edge: IntSet delete
+      test('IntSet delete', () => {
+        const s = new mod.IntSet()
+        s.add(5)
+        s.delete(5)
+        return !s.has(5)
+      })
+      // Edge: IntSet clear
+      test('IntSet clear', () => {
+        const s = new mod.IntSet()
+        s.add(1).add(2).add(3)
+        s.clear()
+        return !s.has(1) && !s.has(2) && !s.has(3)
+      })
+      // Edge: IntSet static methods
+      test('IntSet static has/add/delete', () => {
+        const bitField = mod.IntSet.add(0, 3)
+        return mod.IntSet.has(bitField, 3) && !mod.IntSet.has(bitField, 2) &&
+               mod.IntSet.delete(bitField, 3) === 0
+      })
+      // Edge: IntSet toJSON/valueOf
+      test('IntSet toJSON/valueOf', () => {
+        const s = new mod.IntSet(5)
+        return s.toJSON() === 5 && s.valueOf() === 5
+      })
+
+      // ============================================================
+      // 3. ASYNC PRIMITIVES: BinarySemaphore, Semaphore, RateLimit, SignalGate
+      // ============================================================
+      test('BinarySemaphore is a class', () => typeof mod.BinarySemaphore === 'function')
+      await testAsync('BinarySemaphore acquire/release', async () => {
+        const sem = new mod.BinarySemaphore()
+        const releaser = await sem.acquire()
+        const ok = typeof releaser === 'function'
+        sem.release()
+        return ok
+      })
+      // Edge: BinarySemaphore tryAcquire returns undefined when locked
+      test('BinarySemaphore tryAcquire', () => {
+        const sem = new mod.BinarySemaphore()
+        const token = sem.tryAcquire()
+        const gotToken = token !== undefined
+        const noToken = sem.tryAcquire() === undefined
+        return gotToken && noToken
+      })
+      // Edge: BinarySemaphore activeCount and pendingCount
+      await testAsync('BinarySemaphore activeCount/pendingCount', async () => {
+        const sem = new mod.BinarySemaphore()
+        await sem.acquire()
+        const ac = sem.activeCount
+        sem.release()
+        return ac >= 1
+      })
+
+      // Edge: BinarySemaphore with pauseFn/resumeFn
+      await testAsync('BinarySemaphore pauseFn/resumeFn', async () => {
+        let paused = false
+        let resumed = false
+        const sem = new mod.BinarySemaphore({
+          pauseFn: () => { paused = true },
+          resumeFn: () => { resumed = true },
+        })
+        // Acquire the only token, then try to acquire again (queues)
+        await sem.acquire()
+        // This second acquire will queue, triggering pauseFn
+        const p = sem.acquire()
+        await mod.sleep(10)
+        sem.release() // release the first token, which dispatches to waiting
+        await mod.sleep(10)
+        const ok = paused
+        return ok
+      })
+
+      test('Semaphore is a class', () => typeof mod.Semaphore === 'function')
+      await testAsync('Semaphore multi-concurrency', async () => {
+        const sem = new mod.Semaphore(3)
+        const r1 = await sem.acquire()
+        const r2 = await sem.acquire()
+        const r3 = await sem.acquire()
+        // Now all 3 slots are taken, next acquire would wait
+        r1(); r2(); r3()
+        return sem.activeCount === 0
+      })
+
+      // Edge: Semaphore drain
+      await testAsync('Semaphore drain', async () => {
+        const sem = new mod.Semaphore(2)
+        const tokens = await sem.drain()
+        // Release all
+        for (const fn of tokens) fn()
+        return tokens.length === 2 && sem.activeCount === 0
+      })
+
+      test('RateLimit is a function', () => typeof mod.RateLimit === 'function')
+      await testAsync('RateLimit basic usage', async () => {
+        const limiter = mod.RateLimit(10, { timeUnit: 100 })
+        await limiter()
+        return true
+      })
+
+      test('SignalGate is a class', () => typeof mod.SignalGate === 'function')
+      test('SignalGate has wait/signal', () => {
+        const gate = new mod.SignalGate()
+        return typeof gate.wait === 'function' && typeof gate.signal === 'function'
+      })
+      // Edge: SignalGate signal before wait (immediate resolve)
+      await testAsync('SignalGate pre-signaled resolves immediately', async () => {
+        const gate = new mod.SignalGate()
+        gate.signal('hello')
+        const val = await gate.wait()
+        return val === 'hello'
+      })
+      // Edge: SignalGate multiple waiters
+      await testAsync('SignalGate multiple waiters', async () => {
+        const gate = new mod.SignalGate()
+        const p1 = gate.wait()
+        const p2 = gate.wait()
+        gate.signal(42)
+        const [v1, v2] = await Promise.all([p1, p2])
+        return v1 === 42 && v2 === 42
+      })
+      // Edge: SignalGate reset
+      await testAsync('SignalGate reset', async () => {
+        const gate = new mod.SignalGate()
+        gate.signal(1)
+        gate.reset()
+        let resolved = false
+        gate.wait().then(() => { resolved = true })
+        await mod.sleep(20)
+        return !resolved && !gate.signaled
+      })
+      // Edge: SignalGate abort
+      await testAsync('SignalGate abort', async () => {
+        const gate = new mod.SignalGate()
+        const p = gate.wait()
+        gate.abort('cancelled')
+        try {
+          await p
+          return false
+        } catch (e) {
+          return e && e.message && e.message.includes('cancelled')
+        }
+      })
+
+      // ============================================================
+      // 4. STRING UTILITIES
+      // ============================================================
+      test('toCamelCase works', () => mod.toCamelCase('hello-world') === 'helloWorld')
+      test('toPascalCase works', () => mod.toPascalCase('hello-world') === 'HelloWorld')
+      test('toCapitalCase works', () => mod.toCapitalCase('hello world') === 'Hello World')
+      test('isStringIn finds match', () => mod.isStringIn('test', ['hello', 'test', 'world']))
+      test('isStringIn no false positive', () => !mod.isStringIn('missing', ['hello', 'test']))
+
+      // Edge: toCamelCase empty string
+      test('toCamelCase empty string', () => mod.toCamelCase('') === '')
+      test('toPascalCase empty string', () => mod.toPascalCase('') === '')
+      test('toCapitalCase empty string', () => mod.toCapitalCase('') === '')
+      // Edge: toCamelCase already camelCase
+      test('toCamelCase already camelCase', () => mod.toCamelCase('alreadyCamel') === 'alreadyCamel')
+      test('toPascalCase single word', () => mod.toPascalCase('hello') === 'Hello')
+      // Edge: toCapitalCase preserves word separation
+      test('toCapitalCase with hyphens', () => mod.toCapitalCase('hello-world-test') === 'Hello World Test')
+      // Edge: isStringIn single string target
+      test('isStringIn single string', () => mod.isStringIn('hello', 'hello'))
+      test('isStringIn empty string not found', () => !mod.isStringIn('', ['a', 'b']))
+      // Edge: isStringIn empty array
+      test('isStringIn empty array', () => !mod.isStringIn('a', []))
+
+      // ============================================================
+      // 5. ARRAY UTILITIES
+      // ============================================================
+      test('arrayHasAll subset', () => mod.arrayHasAll([1, 2, 3], [1, 2]))
+      test('arrayHasAll superset fails', () => !mod.arrayHasAll([1, 2], [1, 2, 3]))
+
+      // Edge: arrayHasAll empty arrays
+      test('arrayHasAll empty target', () => mod.arrayHasAll([1, 2, 3], []))
+      test('arrayHasAll empty source fails for non-empty target', () => !mod.arrayHasAll([], [1]))
+      test('arrayHasAll both empty', () => mod.arrayHasAll([], []))
+      // Edge: arrayHasAll with duplicates
+      test('arrayHasAll with duplicates', () => mod.arrayHasAll([1, 1, 2, 2, 3], [1, 2, 3]))
+
+      // ============================================================
+      // 6. OBJECT UTILITIES
+      // ============================================================
+      test('omitEmptyDeep works', () => {
+        const c = mod.omitEmptyDeep({ a: 1, b: null, c: '', d: { e: undefined } })
+        return JSON.stringify(c) === '{"a":1}'
+      })
+      test('omitDeepBy works', () => {
+        const o = mod.omitDeepBy({ a: 1, b: 'skip', c: 2 }, (v) => v === 'skip')
+        return JSON.stringify(o) === '{"a":1,"c":2}'
+      })
+
+      // Edge: omitEmptyDeep empty object returns undefined
+      test('omitEmptyDeep empty object', () => mod.omitEmptyDeep({}) === undefined)
+      test('omitEmptyDeep empty array', () => mod.omitEmptyDeep([]) === undefined)
+      // Edge: omitEmptyDeep null/undefined input returns it as-is
+      test('omitEmptyDeep null input', () => mod.omitEmptyDeep(null) === null)
+      test('omitEmptyDeep undefined input', () => mod.omitEmptyDeep(undefined) === undefined)
+      // Edge: omitEmptyDeep primitive
+      test('omitEmptyDeep number', () => mod.omitEmptyDeep(42) === 42)
+      test('omitEmptyDeep string', () => mod.omitEmptyDeep('hello') === 'hello')
+
+      // Edge: omitDeepBy all matching (returns undefined for empty result)
+      test('omitDeepBy all removed', () => mod.omitDeepBy([1, 2, 3], () => true) === undefined)
+      // Edge: omitDeepBy no matching
+      test('omitDeepBy none removed', () => {
+        const r = mod.omitDeepBy({ a: 1, b: 2 }, () => false)
+        return r && r.a === 1 && r.b === 2
+      })
+      // Edge: omitDeepBy with array input
+      test('omitDeepBy array', () => {
+        const r = mod.omitDeepBy([1, null, 2, undefined, 3], (v) => v == null)
+        return JSON.stringify(r) === '[1,2,3]'
+      })
+
+      // ============================================================
+      // 7. EXTRACT CODE BLOCK
+      // ============================================================
+      test('extractCodeBlock works', () => {
+        const block = '```ts\nconst x = 1\n```'
+        const extracted = mod.extractCodeBlock(block)
+        return extracted && extracted.includes('const x = 1')
+      })
+      // Edge: no code blocks returns original text
+      test('extractCodeBlock no blocks', () => {
+        return mod.extractCodeBlock('plain text') === 'plain text'
+      })
+      // Edge: empty string
+      test('extractCodeBlock empty string', () => mod.extractCodeBlock('') === '')
+      // Edge: with lang filter
+      test('extractCodeBlock with lang filter', () => {
+        const text = '```js\nvar x = 1\n```\n```ts\nconst y = 2\n```'
+        const extracted = mod.extractCodeBlock(text, 'ts')
+        return extracted && extracted.includes('const y')
+      })
+      // Edge: multiple blocks with all:true
+      test('extractCodeBlock all blocks', () => {
+        const text = '```\nblock1\n```\n```\nblock2\n```'
+        const blocks = mod.extractCodeBlock(text, { all: true })
+        return Array.isArray(blocks) && blocks.length === 2
+      })
+      // Edge: tildes fence
+      test('extractCodeBlock tildes', () => {
+        const text = '~~~\ncode\n~~~'
+        const extracted = mod.extractCodeBlock(text)
+        return extracted && extracted.includes('code')
+      })
+
+      // ============================================================
+      // 8. CONFIG FILE (browser shim)
+      // ============================================================
+      test('ConfigFile exists', () => mod.ConfigFile != null)
+      if (mod.ConfigFile && typeof mod.ConfigFile.saveSync === 'function') {
+        test('ConfigFile saveSync works', () => {
+          mod.ConfigFile.saveSync('/test/config.yml', { key: 'value', num: 42 })
+          return true
+        })
+        test('ConfigFile existsSync works', () => mod.ConfigFile.existsSync('/test/config.yml'))
+        test('ConfigFile loadSync roundtrip', () => {
+          const loaded = mod.ConfigFile.loadSync('/test/config.yml')
+          return loaded && loaded.key === 'value'
+        })
+        // Edge: ConfigFile JSON roundtrip
+        test('ConfigFile JSON roundtrip', () => {
+          mod.ConfigFile.saveSync('/test/data.json', { num: 123, flag: true })
+          const loaded = mod.ConfigFile.loadSync('/test/data.json')
+          return loaded && loaded.num === 123 && loaded.flag === true
+        })
+        // Edge: ConfigFile auto-appends .yaml
+        test('ConfigFile auto-appends yaml', () => {
+          mod.ConfigFile.saveSync('/test/auto', { val: 'xyz' })
+          return mod.ConfigFile.existsSync('/test/auto')
+        })
+        // Edge: ConfigFile exists for non-existent
+        test('ConfigFile existsSync false for missing', () => !mod.ConfigFile.existsSync('/test/nonexistent'))
+        // Edge: ConfigFile load non-existent returns undefined
+        test('ConfigFile loadSync missing returns undefined', () => mod.ConfigFile.loadSync('/test/nonexistent') === undefined)
+        // Edge: ConfigFile save null/undefined
+        test('ConfigFile save null then exists', () => {
+          mod.ConfigFile.saveSync('/test/null.yml', null)
+          return mod.ConfigFile.existsSync('/test/null.yml')
+        })
+
+        // Cleanup
+        mod.ConfigFile.saveSync('/test/config.yml', null)
+        mod.ConfigFile.saveSync('/test/data.json', null)
+        mod.ConfigFile.saveSync('/test/auto', null)
+        mod.ConfigFile.saveSync('/test/null.yml', null)
+      } else {
+        skip('ConfigFile edge cases', 'saveSync not available')
+      }
+
+      // ============================================================
+      // 9. VIRTUAL FILE SYSTEM + TRAVERSE FOLDER (browser shim)
+      // ============================================================
+      test('VirtualFileSystem exists', () => mod.VirtualFileSystem != null)
+      test('traverseFolder is a function', () => typeof mod.traverseFolder === 'function')
+      test('traverseFolderSync is a function', () => typeof mod.traverseFolderSync === 'function')
+
+      if (mod.VirtualFileSystem) {
+        const VFS = mod.VirtualFileSystem
+
+        test('VFS.register works', () => {
+          VFS.clear()
+          VFS.register('/project', [
+            { name: 'src', isFile: () => false, isDirectory: () => true },
+            { name: 'README.md', isFile: () => true, isDirectory: () => false },
+          ])
+          VFS.register('/project/src', [
+            { name: 'index.ts', isFile: () => true, isDirectory: () => false },
+          ])
+          return true
+        })
+        test('VFS.exists returns true', () => VFS.exists('/project'))
+        test('VFS.exists returns false', () => !VFS.exists('/nonexistent'))
+        test('VFS.read returns entries', () => {
+          const entries = VFS.read('/project')
+          return Array.isArray(entries) && entries.length === 2
+        })
+
+        await testAsync('traverseFolder finds entries', async () => {
+          const entries = []
+          await mod.traverseFolder('/project', (_path, dirent) => { entries.push(dirent.name) })
+          return entries.length >= 3
+        })
+
+        // Edge: traverseFolder empty directory
+        await testAsync('traverseFolder empty directory', async () => {
+          VFS.register('/empty', [])
+          let called = false
+          await mod.traverseFolder('/empty', () => { called = true })
+          return !called
+        })
+        // Edge: traverseFolder non-existent directory
+        await testAsync('traverseFolder non-existent', async () => {
+          let called = false
+          await mod.traverseFolder('/nope', () => { called = true })
+          return !called
+        })
+        // Edge: traverseFolderSync empty directory
+        test('traverseFolderSync empty', () => {
+          let called = false
+          mod.traverseFolderSync('/empty', () => { called = true })
+          return !called
+        })
+        // Edge: traverseFolder handler returns true to stop (only stops on files)
+        await testAsync('traverseFolder early stop on file', async () => {
+          VFS.register('/stop-test', [
+            { name: 'a.txt', isFile: () => true, isDirectory: () => false },
+            { name: 'b.txt', isFile: () => true, isDirectory: () => false },
+          ])
+          const names = []
+          await mod.traverseFolder('/stop-test', (_path, dirent) => {
+            names.push(dirent.name)
+            return true // stop after first
+          })
+          return names.length === 1 && names[0] === 'a.txt'
+        })
+        // Edge: VFS.register empty directory
+        test('VFS register empty', () => {
+          VFS.register('/test-empty', [])
+          return VFS.exists('/test-empty') && VFS.read('/test-empty').length === 0
+        })
+        // Edge: VFS.read non-existent
+        test('VFS read non-existent', () => VFS.read('/nada') === undefined)
+
+        test('VFS.clear works', () => {
+          VFS.clear()
+          return !VFS.exists('/project') && !VFS.exists('/empty')
+        })
+      }
+
+      // ============================================================
+      // 10. FINDPORT (browser shim)
+      // ============================================================
+      test('findPort is a function', () => typeof mod.findPort === 'function')
+      await testAsync('findPort(3000) returns 3000', async () => (await mod.findPort(3000)) === 3000)
+      await testAsync('findPort() returns valid port', async () => {
+        const p = await mod.findPort()
+        return p >= 0 && p <= 65535
+      })
+      await testAsync('findPort(0) returns random port', async () => {
+        const p = await mod.findPort(0)
+        return p > 0 && p <= 65535
+      })
+      await testAsync('findPort(99999) throws', async () => {
+        try { await mod.findPort(99999); return false }
+        catch { return true }
+      })
+
+      // Edge: findPort string port
+      await testAsync('findPort string port', async () => (await mod.findPort('8080')) === 8080)
+      // Edge: findPort max valid port
+      await testAsync('findPort max valid port', async () => (await mod.findPort(65535)) === 65535)
+      // Edge: findPort min valid port
+      await testAsync('findPort port 1', async () => (await mod.findPort(1)) === 1)
+      // Edge: findPort negative number generates random
+      await testAsync('findPort negative port', async () => {
+        const p = await mod.findPort(-5)
+        return p > 0 && p <= 65535
+      })
+
+      // ============================================================
+      // 11. FILENAME (browser shim)
+      // ============================================================
+      test('isValidFilename is a function', () => typeof mod.isValidFilename === 'function')
+      test('isValidFilename valid', () => mod.isValidFilename('hello.txt'))
+      test('isValidFilename rejects <', () => !mod.isValidFilename('hello<world.txt'))
+      test('sanitizeFilename is a function', () => typeof mod.sanitizeFilename === 'function')
+      test('sanitizeFilename works', () => mod.sanitizeFilename('hello<world>file.txt') === 'hello!world!file.txt')
+
+      // Edge: isValidFilename empty string
+      test('isValidFilename empty', () => !mod.isValidFilename(''))
+      // Edge: isValidFilename control chars
+      test('isValidFilename control chars', () => !mod.isValidFilename('file\u0000name.txt'))
+      // Edge: isValidFilename relative path
+      test('isValidFilename relative path', () => !mod.isValidFilename('..'))
+      test('isValidFilename trailing dots', () => !mod.isValidFilename('file.'))
+      // Edge: isValidFilename Windows reserved names
+      test('isValidFilename CON passes (char valid)', () => mod.isValidFilename('CON'))
+      test('sanitizeFilename handles CON (appends replacement)', () => {
+        const r = mod.sanitizeFilename('CON')
+        return r === 'CON!'
+      })
+      // Edge: sanitizeFilename custom replacement
+      test('sanitizeFilename custom replacement', () => {
+        return mod.sanitizeFilename('hello<world>test.txt', { replacement: '-' }) === 'hello-world-test.txt'
+      })
+      // Edge: sanitizeFilename maxLength
+      test('sanitizeFilename maxLength', () => {
+        const r = mod.sanitizeFilename('hello<world>test.txt', { replacement: '', maxLength: 10 })
+        return r.length <= 10
+      })
+      // Edge: sanitizeFilepath
+      test('sanitizeFilepath works', () => {
+        return typeof mod.sanitizeFilepath === 'function'
+      })
+      test('sanitizeFilepath with root', () => {
+        return mod.sanitizeFilepath('/foo/bar<baz>.txt', { replacement: '-' }) === '/foo/bar-baz-.txt'
+      })
+      // Edge: extNameLevel
+      test('extNameLevel no ext', () => mod.extNameLevel('file') === 0)
+      test('extNameLevel single ext', () => mod.extNameLevel('file.txt') === 1)
+      test('extNameLevel multi ext', () => mod.extNameLevel('file.tar.gz') === 2)
+      // Edge: isValidFilepath
+      test('isValidFilepath valid', () => mod.isValidFilepath('/home/user/file.txt'))
+      test('isValidFilepath invalid', () => !mod.isValidFilepath('/home/user/file<.txt'))
+
+      // ============================================================
+      // 12. INCLUDE FILES
+      // ============================================================
+      test('normalizeIncludeFiles is a function', () => typeof mod.normalizeIncludeFiles === 'function')
+      // Edge: normalizeIncludeFiles undefined (uses defaults)
+      test('normalizeIncludeFiles defaults', () => {
+        const r = mod.normalizeIncludeFiles(undefined, ['*.ts', '*.js'])
+        return Array.isArray(r) && r.length === 2 && r[0] === '*.ts'
+      })
+      // Edge: normalizeIncludeFiles with exclude
+      test('normalizeIncludeFiles with exclude', () => {
+        const r = mod.normalizeIncludeFiles({ include: ['*.ts'], exclude: ['test/**'] })
+        return r.length === 2 && r[1] === '!test/**'
+      })
+      // Edge: normalizeIncludeFiles empty include uses defaults
+      test('normalizeIncludeFiles empty include', () => {
+        const r = mod.normalizeIncludeFiles({ exclude: ['node_modules'] }, ['*.ts'])
+        return r[0] === '*.ts' && r[1] === '!node_modules'
+      })
+      // Edge: normalizeIncludeFiles no files -> uses defaults
+      test('normalizeIncludeFiles no files', () => {
+        const r = mod.normalizeIncludeFiles(undefined, [])
+        return r.length === 0
+      })
+      // Edge: DefaultAllTextFiles is defined
+      test('DefaultAllTextFiles exists', () => Array.isArray(mod.DefaultAllTextFiles) && mod.DefaultAllTextFiles.length > 0)
+
+      // ============================================================
+      // 13. YAML
+      // ============================================================
+      test('parseYaml is a function', () => typeof mod.parseYaml === 'function')
+      test('parseYaml works', () => {
+        const parsed = mod.parseYaml('key: value\nnum: 42')
+        return parsed && parsed.key === 'value'
+      })
+      test('stringifyYaml is a function', () => typeof mod.stringifyYaml === 'function')
+      // Edge: parseYaml empty string
+      test('parseYaml empty string', () => mod.parseYaml('') === null)
+      // Edge: stringifyYaml basic usage
+      test('stringifyYaml works', () => {
+        const yaml = mod.stringifyYaml({ a: 1, b: 'hello' })
+        return typeof yaml === 'string' && yaml.includes('a:') && yaml.includes('b:')
+      })
+      // Edge: registerYamlTag is a function
+      test('registerYamlTag is a function', () => typeof mod.registerYamlTag === 'function')
+
+      // ============================================================
+      // 14. MULTI-LEVEL EXTNAME
+      // ============================================================
+      test('getMultiLevelExtname is a function', () => typeof mod.getMultiLevelExtname === 'function')
+      test('getMultiLevelExtname level=1 returns .gz', () => mod.getMultiLevelExtname('file.tar.gz') === '.gz')
+      test('getMultiLevelExtname level=2 returns .tar.gz', () => mod.getMultiLevelExtname('file.tar.gz', 2) === '.tar.gz')
+
+      // Edge: no extension
+      test('getMultiLevelExtname no ext', () => mod.getMultiLevelExtname('Makefile') === '')
+      // Edge: hidden file (starts with dot)
+      test('getMultiLevelExtname hidden file', () => mod.getMultiLevelExtname('.gitignore') === '')
+      test('getMultiLevelExtname hidden file level=2', () => mod.getMultiLevelExtname('.hidden.txt', 2) === '.txt')
+      // Edge: level=0
+      test('getMultiLevelExtname level=0', () => mod.getMultiLevelExtname('file.tar.gz', 0) === '')
+      // Edge: single extension
+      test('getMultiLevelExtname single ext', () => mod.getMultiLevelExtname('file.txt') === '.txt')
+
+      // ============================================================
+      // 15. FRONT MATTER
+      // ============================================================
+      test('parseFrontMatter is a function', () => typeof mod.parseFrontMatter === 'function')
+      test('parseFrontMatter works', () => {
+        const fm = mod.parseFrontMatter('---\ntitle: Test\n---\n\nHello')
+        return fm && fm.data && fm.data.title === 'Test'
+      })
+      // Edge: no front matter
+      test('parseFrontMatter no front matter', () => {
+        const fm = mod.parseFrontMatter('Just content')
+        return fm && fm.content === 'Just content' && Object.keys(fm.data).length === 0
+      })
+      // Edge: empty front matter
+      test('parseFrontMatter empty front matter', () => {
+        const fm = mod.parseFrontMatter('---\n---\n\nContent')
+        return fm && fm.content === 'Content'
+      })
+      // Edge: custom delimiter
+      test('parseFrontMatter custom delimiter', () => {
+        const fm = mod.parseFrontMatter('+++\ntitle: Custom\n+++\n\nBody', '+++')
+        return fm && fm.data && fm.data.title === 'Custom'
+      })
+      // Edge: front matter with no content
+      test('parseFrontMatter front matter only', () => {
+        const fm = mod.parseFrontMatter('---\nkey: val\n---')
+        return fm && fm.content === ''
+      })
+
+      // ============================================================
+      // 16. REMOVE LEADING EMPTY LINES
+      // ============================================================
+      test('removeLeadingEmptyLines is a function', () => typeof mod.removeLeadingEmptyLines === 'function')
+      test('removeLeadingEmptyLines works', () => mod.removeLeadingEmptyLines('\n\n  \nhello') === 'hello')
+
+      // Edge: no leading empty lines
+      test('removeLeadingEmptyLines no removal needed', () => mod.removeLeadingEmptyLines('hello') === 'hello')
+      // Edge: empty string
+      test('removeLeadingEmptyLines empty string', () => mod.removeLeadingEmptyLines('') === '')
+      // Edge: all empty lines returns empty string
+      test('removeLeadingEmptyLines all empty', () => mod.removeLeadingEmptyLines('\n\n\n') === '')
+      // Edge: only whitespace lines
+      test('removeLeadingEmptyLines whitespace lines', () => mod.removeLeadingEmptyLines('  \n\t\nhello') === 'hello')
+      // Edge: comment lines (#) are also removed
+      test('removeLeadingEmptyLines with comments', () => {
+        return mod.removeLeadingEmptyLines('# comment\n  # indented comment\nreal') === 'real'
+      })
+
+      // ============================================================
+      // 17. GLOB
+      // ============================================================
+      test('glob is a function', () => typeof mod.glob === 'function')
+      // Edge: glob basic match
+      test('glob matches pattern', () => mod.glob('/project/src/index.ts', ['src/**/*.ts'], '/project'))
+      // Edge: glob no match
+      test('glob no match', () => !mod.glob('/project/src/index.ts', ['*.js'], '/project'))
+      // Edge: glob without rootDir
+      test('glob without rootDir', () => mod.glob('src/index.ts', ['src/*.ts']))
+
+      // ============================================================
+      // 18. RATELIMIT
+      // ============================================================
+      await testAsync('RateLimit multiple calls', async () => {
+        const limiter = mod.RateLimit(50, { timeUnit: 100 })
+        await limiter()
+        await limiter()
+        return true
+      })
+
+    } catch (err) {
+      report('Fatal module import', false, `${err.message || err}`)
+      console.error('Smoke test fatal error:', err)
+    }
+
+    // ── Render final results ──
+    const total = passed + failed + skipped
+    if (failed === 0) {
+      summaryEl.className = 'summary pass'
+      summaryEl.innerHTML = `&#x2705; All ${passed} tests passed${skipped ? ` (${skipped} skipped)` : ''}`
+    } else {
+      summaryEl.className = 'summary fail'
+      summaryEl.innerHTML = `&#x274c; ${failed}/${total} tests failed (${passed} passed${skipped ? `, ${skipped} skipped` : ''})`
+    }
+
+    console.log(`[smoke-test] ${failed === 0 ? 'PASS' : 'FAIL'}: ${passed} passed, ${failed} failed, ${skipped} skipped`)
+    console.log(`[smoke-test] Total exports: ${Object.keys(mod || {}).length}`)
+  </script>
+</body>
+</html>

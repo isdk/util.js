@@ -3,35 +3,53 @@ import { ErrorCode, throwError } from '@isdk/common-error'
 
 /**
  * Regular expression pattern for reserved characters in a filename.
- * do not use /g global option here: when the regex is executed multiple times, it will always begin where it left off last time.
+ *
+ * Matches characters that are not allowed in filenames across operating systems:
+ * `<`, `>`, `:`, `"`, `/`, `\\`, `|`, `?`, `*`, and control characters `\u0000-\u001F`.
+ *
+ * **Important:** Do not use the `g` flag on this regex directly. When a regex with the `g` flag is executed
+ * multiple times, it will begin where it left off on the last match.
+ * Use {@link filenameReservedRegex} instead for repeated matching.
  */
 // eslint-disable-next-line no-control-regex
 export const FilenameReservedRegex = /[<>:"/\\|?*\u0000-\u001F]/
 
 /**
  * Regular expression pattern for reserved names on Windows systems.
+ *
+ * Matches Windows reserved device names such as `CON`, `PRN`, `AUX`, `NUL`,
+ * `COM1`-`COM9`, and `LPT1`-`LPT9` (case-insensitive).
  */
 export const WindowsReservedNameRegex = /^(con|prn|aux|nul|com\d|lpt\d)$/i
 
 // Doesn't make sense to have longer filenames
 /**
- * Maximum allowed length for a filename.
+ * The maximum allowed length for a filename.
+ * Defaults to 100 characters.
  */
 const MAX_FILENAME_LENGTH = 100
 
 /**
- * Regular expression pattern for relative paths in a filename.
+ * Regular expression pattern for relative path components in a filename.
+ *
+ * Matches leading `.` or `..` followed by a path separator, or a standalone `.` or `..`.
  */
 const ReRelativePathRegex = /^\.+(\\|\/)|^\.+$/
 
 /**
- * Regular expression pattern for filenames ending with multiple periods.
+ * Regular expression pattern for filenames ending with one or more trailing periods.
  */
 const ReTrailingPeriodsRegex = /\.+$/
 
 /**
- * Regular expression pattern for control characters in a filename.
- * LEFT-TO-RIGHT MARK: U+200E-U+200F; Bidirectional overrides: U+202A–U+202E; LEFT-TO-RIGHT ISOLATE: U+2066–U+2069
+ * Regular expression pattern for control characters and invisible Unicode characters in a filename.
+ *
+ * Includes:
+ * - ASCII control characters: `\u0000-\u001F`
+ * - C1 control characters: `\u0080-\u009F`
+ * - LEFT-TO-RIGHT MARK / RIGHT-TO-LEFT MARK: `\u200E-\u200F`
+ * - Bidirectional overrides: `\u202A-\u202E`
+ * - LEFT-TO-RIGHT ISOLATE / RIGHT-TO-LEFT ISOLATE: `\u2066-\u2069`
  */
 const ReControlCharsRegex =
   /[\u0000-\u001F\u0080-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/ // eslint-disable-line no-control-regex

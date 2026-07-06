@@ -1,5 +1,16 @@
 import { globMatch } from '@isdk/glob'
-import path from 'path'
+
+/**
+ * Computes the relative path from `from` to `to`.
+ * Browser-compatible replacement for `path.relative`.
+ */
+function relative(from: string, to: string): string {
+  const normalizedFrom = from.replace(/[/\\]+$/, '')
+  if (to.startsWith(normalizedFrom + '/') || to.startsWith(normalizedFrom + '\\')) {
+    return to.slice(normalizedFrom.length + 1)
+  }
+  return to
+}
 
 /**
  * Matches a file path against a list of glob patterns.
@@ -28,7 +39,7 @@ import path from 'path'
  */
 export function glob(filepath: string, pattern: string[], rootDir?: string) {
   if (rootDir) {
-    filepath = path.relative(rootDir, filepath)
+    filepath = relative(rootDir, filepath)
   }
   return globMatch(filepath, pattern)
 }

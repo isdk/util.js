@@ -20,8 +20,11 @@
     "@types/jest": "^30.0.0",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^26",
+    "@vitest/browser": "^4.1.9",
+    "@vitest/browser-playwright": "^4.1.9",
     "eslint": "^10",
     "eslint-config-prettier": "^10",
+    "playwright": "^1.61.1",
     "prettier": "^3.8.4",
     "shx": "^0.4.0",
     "terser": "^5.48.0",
@@ -46,11 +49,21 @@
   "license": "MIT",
   "main": "dist/index.js",
   "module": "./dist/index.mjs",
+  "browser": {
+    ".": "./dist/browser.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.mjs",
       "require": "./dist/index.js",
       "import": "./dist/index.mjs"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "browser": "./dist/browser.mjs",
+      "require": "./dist/browser.js",
+      "import": "./dist/browser.mjs"
     }
   },
   "repository": "isdk/util.js",
@@ -67,6 +80,9 @@
     "lint": "eslint .",
     "lint:fix": "pnpm run lint --fix",
     "test": "vitest run",
+    "test:all": "pnpm run test && pnpm run test:smoke && pnpm run test:browser",
+    "test:browser": "vitest run --config vitest.browser.config.mjs",
+    "test:smoke": "pnpm run build-fast && node test/browser-smoke.spec.mjs",
     "release": "pnpm run clean && pnpm run build && git add -f docs && git ci -m 'docs: update API docs' && pnpm dlx commit-and-tag-version -s",
     "release.alpha": "pnpm run release -- --prerelease alpha"
   },
