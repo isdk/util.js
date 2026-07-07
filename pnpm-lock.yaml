@@ -15,8 +15,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       events-ex:
-        specifier: ^2.3.1
-        version: 2.3.1
+        specifier: ^2.4.2
+        version: 2.4.2
       load-config-file:
         specifier: ^2.1.0
         version: 2.1.0
@@ -24,8 +24,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       util-ex:
-        specifier: ^2.6.0
-        version: 2.6.0
+        specifier: ^2.7.0
+        version: 2.7.0
       yaml:
         specifier: ^2.9.0
         version: 2.9.0
@@ -1116,8 +1116,8 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
-  custom-ability@2.2.0:
-    resolution: {integrity: sha512-40JjC8gFZAr+ja5Ig53GBumhyfRLy3ujUjmgQw0fGT4wKQ0GGWDGLRbK64OIYTLR9r++VZdshvizaanc6imeCg==}
+  custom-ability@2.3.0:
+    resolution: {integrity: sha512-aSv2OiklH5iUJ6so7LMlsBJO0ILLck9is3Vfr4UXi/ckZjx2eYE17qUESJ06s6Glm7HiUWUjEINSNHcvhtz9RQ==}
     engines: {node: '>=12'}
 
   debug@4.4.0:
@@ -1241,8 +1241,8 @@ packages:
     resolution: {integrity: sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==}
     engines: {node: '>=0.10.0'}
 
-  events-ex@2.3.1:
-    resolution: {integrity: sha512-PyOAChjLE5FmkqlggN6J8M7pszsOY5sg+eOzvpBw+c+R88Tr2z1wikKs5H+VkXjEaDa2VaafF4imCkYOpHk9xg==}
+  events-ex@2.4.2:
+    resolution: {integrity: sha512-BulmYNrNnlBpufP31TbLQxXB7tmdW0FHLVkSKh6ZzMKEbTLFIADvmnn7SH23Tc91CRVksXyoIccTIJbnt/R5gw==}
 
   execa@1.0.0:
     resolution: {integrity: sha512-adbxcyWV46qiHyvSp50TKt05tB4tK3HcmF7/nxfAdhnox83seTDbwnaqKO4sXRy7roHAIFqJP/Rw/AuEbX61LA==}
@@ -1378,6 +1378,10 @@ packages:
 
   inherits-ex@2.1.0:
     resolution: {integrity: sha512-lvIiDNc3vA/RjtYmXSNYaJU4z2JYijO90V0MDC63mDoCuwjGok67u1Cl6vN5xgYkY5m6sOzo3fCKRqSXLq00zA==}
+    engines: {node: '>=12'}
+
+  inherits-ex@2.2.1:
+    resolution: {integrity: sha512-w/sn9QCrEAEDg2xBF9BMVlhc8nPq0h7rRdjy0pALbgJeYv5moL5H0JJpTe2/9JRdf0iPSZDz1LU0V3Bof86FKg==}
     engines: {node: '>=12'}
 
   interpret@1.4.0:
@@ -2074,12 +2078,12 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  util-ex@2.5.1:
-    resolution: {integrity: sha512-sAMcHipjsiQf0uF8NXjgh0OPMeYT+2qUGOyFSVhNYn8ivFByART95ren/BCHwCzTVyscJXx5VaKEcFSqheeMTA==}
-    engines: {node: '>=8'}
-
   util-ex@2.6.0:
     resolution: {integrity: sha512-6WOKis50Ilc7Cl6Kr7jqxtymTW8sb/sG6+g11E5QiKRWwy+MoTHLW+AiFd8mN6/Acu1bVrhI93Bkj9tJ3ae+Cw==}
+    engines: {node: '>=8'}
+
+  util-ex@2.7.0:
+    resolution: {integrity: sha512-fAguNQA/Wxhvhc4TKQquEgkWjnFjarnk0HxjHT4rryOvsPPeis3EPGIDGHK/qSyvBzA6+jMjNM05DKJZlxEQqQ==}
     engines: {node: '>=8'}
 
   vite@8.1.0:
@@ -3048,10 +3052,10 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  custom-ability@2.2.0:
+  custom-ability@2.3.0:
     dependencies:
-      inherits-ex: 2.1.0
-      util-ex: 2.5.1
+      inherits-ex: 2.2.1
+      util-ex: 2.7.0
 
   debug@4.4.0:
     dependencies:
@@ -3221,10 +3225,10 @@ snapshots:
 
   esutils@2.0.3: {}
 
-  events-ex@2.3.1:
+  events-ex@2.4.2:
     dependencies:
-      custom-ability: 2.2.0
-      util-ex: 2.5.1
+      custom-ability: 2.3.0
+      util-ex: 2.7.0
 
   execa@1.0.0:
     dependencies:
@@ -3359,6 +3363,8 @@ snapshots:
   imurmurhash@0.1.4: {}
 
   inherits-ex@2.1.0: {}
+
+  inherits-ex@2.2.1: {}
 
   interpret@1.4.0: {}
 
@@ -3649,7 +3655,7 @@ snapshots:
   path.js@2.0.1:
     dependencies:
       inherits-ex: 2.1.0
-      util-ex: 2.6.0
+      util-ex: 2.7.0
 
   pathe@2.0.3: {}
 
@@ -4019,13 +4025,13 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  util-ex@2.5.1:
-    dependencies:
-      inherits-ex: 2.1.0
-
   util-ex@2.6.0:
     dependencies:
       inherits-ex: 2.1.0
+
+  util-ex@2.7.0:
+    dependencies:
+      inherits-ex: 2.2.1
 
   vite@8.1.0(@types/node@26.0.1)(esbuild@0.27.2)(terser@5.48.0)(tsx@4.22.4)(yaml@2.9.0):
     dependencies:
