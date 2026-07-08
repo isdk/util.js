@@ -8,7 +8,9 @@
 
 > **StringifyFunc** = (`content`) => `string`
 
-Defined in: [src/config-file.ts:18](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/config-file.ts#L18)
+Defined in: [src/config-file.ts:23](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/config-file.ts#L23)
+
+A function that serializes a configuration object into a string.
 
 ## Parameters
 
@@ -16,6 +18,10 @@ Defined in: [src/config-file.ts:18](https://github.com/isdk/util.js/blob/c98bd1b
 
 `any`
 
+The configuration object to serialize.
+
 ## Returns
 
 `string`
+
+The string representation of the configuration.

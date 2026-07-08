@@ -6,9 +6,9 @@
 
 # Interface: SemaphoreOptions
 
-Defined in: [src/async-semaphore.ts:110](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L110)
+Defined in: [src/async-semaphore.ts:114](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L114)
 
-通用信号量的配置选项，继承自二进制信号量选项。
+Configuration options for a counting semaphore, extending binary semaphore options.
 
 ## Extends
 
@@ -20,10 +20,11 @@ Defined in: [src/async-semaphore.ts:110](https://github.com/isdk/util.js/blob/c9
 
 > `optional` **capacity?**: `number`
 
-Defined in: [src/async-semaphore.ts:64](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L64)
+Defined in: [src/async-semaphore.ts:66](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L66)
 
-内部等待队列的初始预分配容量。
-适用于高性能场景，开发者可以根据并发规模预估此值以减少动态扩容。
+Initial pre-allocated capacity for the internal waiting queue.
+Useful in high-performance scenarios where the expected concurrency is known in advance,
+reducing dynamic resizing overhead.
 
 #### Inherited from
 
@@ -35,11 +36,11 @@ Defined in: [src/async-semaphore.ts:64](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **initFn?**: () => `any`
 
-Defined in: [src/async-semaphore.ts:47](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L47)
+Defined in: [src/async-semaphore.ts:47](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L47)
 
-用于初始化令牌的函数。
-当信号量释放且没有等待任务时，如果未提供令牌，将调用此函数生成新令牌。
-默认为 `() => '1'`。
+Token initialization function.
+Called when the semaphore is released and there are no waiting tasks and no token is provided.
+Defaults to `() => '1'`.
 
 #### Returns
 
@@ -55,10 +56,11 @@ Defined in: [src/async-semaphore.ts:47](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **isReadyFn?**: [`SemaphoreIsReadyFuncType`](../type-aliases/SemaphoreIsReadyFuncType.md)
 
-Defined in: [src/async-semaphore.ts:120](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L120)
+Defined in: [src/async-semaphore.ts:125](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L125)
 
-可选的就绪检查函数。
-在尝试获取令牌前调用，如果返回 false（或解析为 false 的 Promise），则无法立即获取。
+Optional readiness check function.
+Called before attempting to acquire a token. If it returns `false` (or a Promise that resolves to `false`),
+the acquisition will not proceed immediately.
 
 ***
 
@@ -66,10 +68,10 @@ Defined in: [src/async-semaphore.ts:120](https://github.com/isdk/util.js/blob/c9
 
 > `optional` **maxConcurrency?**: `number`
 
-Defined in: [src/async-semaphore.ts:115](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L115)
+Defined in: [src/async-semaphore.ts:119](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L119)
 
-最大并发数。
-指定允许同时获取信号量的最大调用方数量。
+The maximum number of concurrent acquisitions allowed.
+Specifies how many callers can acquire the semaphore simultaneously.
 
 ***
 
@@ -77,11 +79,12 @@ Defined in: [src/async-semaphore.ts:115](https://github.com/isdk/util.js/blob/c9
 
 > `optional` **pauseFn?**: () => `void`
 
-Defined in: [src/async-semaphore.ts:53](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L53)
+Defined in: [src/async-semaphore.ts:54](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L54)
 
-可选的暂停函数。
-当等待队列开始积压（第一个任务进入队列）时调用，用于通知上游停止发送数据，
-以避免产生过多的等待 Promise 导致内存溢出。
+Optional pause callback.
+Called when the waiting queue starts to accumulate (the first task enters the queue).
+Used to notify the upstream to stop sending data, preventing excessive pending Promises
+that could lead to memory pressure.
 
 #### Returns
 
@@ -97,11 +100,11 @@ Defined in: [src/async-semaphore.ts:53](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **resumeFn?**: () => `void`
 
-Defined in: [src/async-semaphore.ts:59](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L59)
+Defined in: [src/async-semaphore.ts:60](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L60)
 
-可选的恢复函数。
-当信号量有空闲槽位且之前已调用过 `pauseFn` 时调用。
-如果定义了 `pauseFn`，则必须同时定义此函数。
+Optional resume callback.
+Called when the semaphore has available slots and `pauseFn` was previously invoked.
+Must be provided together with `pauseFn`.
 
 #### Returns
 

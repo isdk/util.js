@@ -6,7 +6,9 @@
 
 # Interface: FindPortOptions
 
-Defined in: [src/find-port.ts:3](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/find-port.ts#L3)
+Defined in: [src/find-port.ts:6](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/find-port.ts#L6)
+
+Options for finding an available port.
 
 ## Properties
 
@@ -14,7 +16,10 @@ Defined in: [src/find-port.ts:3](https://github.com/isdk/util.js/blob/c98bd1bf94
 
 > `optional` **host?**: `string`
 
-Defined in: [src/find-port.ts:5](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/find-port.ts#L5)
+Defined in: [src/find-port.ts:16](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/find-port.ts#L16)
+
+The host address to bind to when checking port availability.
+If not specified, the server listens on all available interfaces.
 
 ***
 
@@ -22,4 +27,7 @@ Defined in: [src/find-port.ts:5](https://github.com/isdk/util.js/blob/c98bd1bf94
 
 > `optional` **retryCount?**: `number`
 
-Defined in: [src/find-port.ts:4](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/find-port.ts#L4)
+Defined in: [src/find-port.ts:11](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/find-port.ts#L11)
+
+The maximum number of port retries when the requested port is unavailable.
+Defaults to 10.

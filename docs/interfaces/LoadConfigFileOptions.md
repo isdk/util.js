@@ -6,7 +6,9 @@
 
 # Interface: LoadConfigFileOptions
 
-Defined in: [src/config-file.ts:20](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/config-file.ts#L20)
+Defined in: [src/config-file.ts:28](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/config-file.ts#L28)
+
+Options for loading or saving configuration files.
 
 ## Properties
 
@@ -14,7 +16,10 @@ Defined in: [src/config-file.ts:20](https://github.com/isdk/util.js/blob/c98bd1b
 
 > `optional` **externalFile?**: `string`
 
-Defined in: [src/config-file.ts:22](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/config-file.ts#L22)
+Defined in: [src/config-file.ts:40](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/config-file.ts#L40)
+
+An optional external file path to load if the primary config file is not found.
+If the path is relative, it is resolved relative to the directory of the primary filename.
 
 ***
 
@@ -22,4 +27,9 @@ Defined in: [src/config-file.ts:22](https://github.com/isdk/util.js/blob/c98bd1b
 
 > `optional` **extLevel?**: `number`
 
-Defined in: [src/config-file.ts:21](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/config-file.ts#L21)
+Defined in: [src/config-file.ts:35](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/config-file.ts#L35)
+
+The number of extension levels to consider when resolving the file.
+For example, with `extLevel: 2`, a filename `config.tar.gz` would match
+both `.tar.gz` and `.gz` extensions.
+Defaults to 1.

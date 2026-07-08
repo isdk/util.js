@@ -6,9 +6,9 @@
 
 # Interface: BinarySemaphoreReleaseOptions
 
-Defined in: [src/async-semaphore.ts:85](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L85)
+Defined in: [src/async-semaphore.ts:88](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L88)
 
-释放信号量时的选项。
+Options for releasing the semaphore.
 
 ## Extended by
 
@@ -18,7 +18,7 @@ Defined in: [src/async-semaphore.ts:85](https://github.com/isdk/util.js/blob/c98
 
 > \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
@@ -26,6 +26,7 @@ Defined in: [src/async-semaphore.ts:85](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **token?**: `any`
 
-Defined in: [src/async-semaphore.ts:89](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L89)
+Defined in: [src/async-semaphore.ts:93](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L93)
 
-可选的令牌。如果使用了自定义的 `initFn`，释放时应归还对应的令牌。
+Optional token to return. If a custom `initFn` is used, the corresponding token should
+be provided when releasing.

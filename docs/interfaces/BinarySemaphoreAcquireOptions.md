@@ -6,9 +6,9 @@
 
 # Interface: BinarySemaphoreAcquireOptions
 
-Defined in: [src/async-semaphore.ts:70](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L70)
+Defined in: [src/async-semaphore.ts:72](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L72)
 
-获取信号量时的选项。
+Options for acquiring the semaphore.
 
 ## Extended by
 
@@ -18,7 +18,7 @@ Defined in: [src/async-semaphore.ts:70](https://github.com/isdk/util.js/blob/c98
 
 > \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
@@ -26,7 +26,8 @@ Defined in: [src/async-semaphore.ts:70](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/async-semaphore.ts:75](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L75)
+Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L78)
 
-可选的 AbortSignal，用于取消获取操作。
-如果在获取到令牌前信号被中止，`acquire` 返回的 Promise 将被拒绝并抛出 `AbortError`。
+Optional `AbortSignal` to cancel the acquire operation.
+If the signal is aborted before a token is acquired, the returned Promise will be rejected
+with an `AbortError`.

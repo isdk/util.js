@@ -8,7 +8,13 @@
 
 > `const` **FilenameReservedRegex**: `RegExp`
 
-Defined in: [src/filename.ts:9](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/filename.ts#L9)
+Defined in: [src/filename.ts:15](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/filename.ts#L15)
 
 Regular expression pattern for reserved characters in a filename.
-do not use /g global option here: when the regex is executed multiple times, it will always begin where it left off last time.
+
+Matches characters that are not allowed in filenames across operating systems:
+`<`, `>`, `:`, `"`, `/`, `\\`, `|`, `?`, `*`, and control characters `\u0000-\u001F`.
+
+**Important:** Do not use the `g` flag on this regex directly. When a regex with the `g` flag is executed
+multiple times, it will begin where it left off on the last match.
+Use [filenameReservedRegex](../functions/filenameReservedRegex.md) instead for repeated matching.

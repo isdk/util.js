@@ -6,9 +6,9 @@
 
 # Interface: SemaphoreTaskItem
 
-Defined in: [src/async-semaphore.ts:126](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L126)
+Defined in: [src/async-semaphore.ts:131](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L131)
 
-内部等待任务项的结构定义。
+Structure of an internal waiting task item.
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [src/async-semaphore.ts:126](https://github.com/isdk/util.js/blob/c9
 
 > \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
@@ -26,9 +26,9 @@ Defined in: [src/async-semaphore.ts:126](https://github.com/isdk/util.js/blob/c9
 
 > **reject**: (`reason?`) => `void`
 
-Defined in: [src/async-semaphore.ts:134](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L134)
+Defined in: [src/async-semaphore.ts:139](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L139)
 
-当获取失败（如被中止）时调用的拒绝函数。
+Reject function called when acquisition fails (e.g., on abort).
 
 #### Parameters
 
@@ -46,9 +46,9 @@ Defined in: [src/async-semaphore.ts:134](https://github.com/isdk/util.js/blob/c9
 
 > **resolve**: (`value`) => `void`
 
-Defined in: [src/async-semaphore.ts:130](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L130)
+Defined in: [src/async-semaphore.ts:135](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L135)
 
-当获取成功时调用的解析函数，接收释放函数作为参数。
+Resolve function called on successful acquisition, receiving the release function.
 
 #### Parameters
 
@@ -66,10 +66,11 @@ Defined in: [src/async-semaphore.ts:130](https://github.com/isdk/util.js/blob/c9
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/async-semaphore.ts:75](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L75)
+Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L78)
 
-可选的 AbortSignal，用于取消获取操作。
-如果在获取到令牌前信号被中止，`acquire` 返回的 Promise 将被拒绝并抛出 `AbortError`。
+Optional `AbortSignal` to cancel the acquire operation.
+If the signal is aborted before a token is acquired, the returned Promise will be rejected
+with an `AbortError`.
 
 #### Inherited from
 
@@ -81,6 +82,6 @@ Defined in: [src/async-semaphore.ts:75](https://github.com/isdk/util.js/blob/c98
 
 > `optional` **token?**: `any`
 
-Defined in: [src/async-semaphore.ts:138](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L138)
+Defined in: [src/async-semaphore.ts:143](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L143)
 
-与此任务关联的令牌。
+Token associated with this task.

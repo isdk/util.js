@@ -8,10 +8,10 @@
 
 > **SemaphoreIsReadyFuncType** = () => `Promise`\<`boolean`\> \| `boolean`
 
-Defined in: [src/async-semaphore.ts:19](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/async-semaphore.ts#L19)
+Defined in: [src/async-semaphore.ts:19](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L19)
 
-就绪检查函数的类型定义。
-可以是同步或异步函数。返回 `true` 表示信号量已准备好接受新请求。
+Type definition for a readiness check function.
+Can be a synchronous or asynchronous function. Returns `true` when the semaphore is ready to accept new requests.
 
 ## Returns
 

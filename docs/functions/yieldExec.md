@@ -8,7 +8,7 @@
 
 > **yieldExec**(): `Promise`\<`void`\>
 
-Defined in: [src/sleep.ts:28](https://github.com/isdk/util.js/blob/c98bd1bf94d1b1dc8d01c6b9a6fc50b4beec5c62/src/sleep.ts#L28)
+Defined in: [src/sleep.ts:29](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/sleep.ts#L29)
 
 Yields execution control to the event loop, allowing pending I/O operations
 and scheduled tasks to run before continuing.
@@ -19,9 +19,10 @@ and scheduled tasks to run before continuing.
 
 ## Remarks
 
-This method creates a microtask checkpoint using `setImmediate`, which helps:
+This method creates a microtask checkpoint using `setImmediate` (Node.js)
+or `setTimeout(fn, 0)` (browser fallback), which helps:
 - Interleave CPU-intensive work with I/O events
 - Prevent event loop blocking
 - Maintain application responsiveness
 
-Particularly useful for breaking up long synchronous operations in Node.js.
+Particularly useful for breaking up long synchronous operations.
