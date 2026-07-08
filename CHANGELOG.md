@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.3.11](https://github.com/isdk/util.js/compare/v0.3.10...v0.3.11) (2026-07-08)
+
+
+### Features
+
+* browser build, cross-platform CI, and comprehensive test coverage ([933f470](https://github.com/isdk/util.js/commit/933f470825f165a5d295f2102c88cf64918ef852))
+
 ## [0.3.10](https://github.com/isdk/util.js/compare/v0.3.9...v0.3.10) (2026-06-26)
 
 
