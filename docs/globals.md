@@ -47,6 +47,8 @@
 ## Functions
 
 - [arrayHasAll](functions/arrayHasAll.md)
+- [basename](functions/basename.md)
+- [extname](functions/extname.md)
 - [extNameLevel](functions/extNameLevel.md)
 - [extractCodeBlock](functions/extractCodeBlock.md)
 - [extractTopLevelCodeBlocks](functions/extractTopLevelCodeBlocks.md)

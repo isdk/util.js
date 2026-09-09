@@ -8,7 +8,7 @@
 
 > **extractTopLevelCodeBlocks**(`text`, `options?`): [`CodeString`](../interfaces/CodeString.md)[]
 
-Defined in: [src/extract-code-block.ts:115](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/extract-code-block.ts#L115)
+Defined in: [src/extract-code-block.ts:115](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/extract-code-block.ts#L115)
 
 Extracts top-level fenced code blocks from the input `text`.
 

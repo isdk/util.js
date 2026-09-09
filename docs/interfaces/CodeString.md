@@ -6,7 +6,7 @@
 
 # Interface: CodeString
 
-Defined in: [src/extract-code-block.ts:9](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/extract-code-block.ts#L9)
+Defined in: [src/extract-code-block.ts:9](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/extract-code-block.ts#L9)
 
 An extension of the built-in `String` type that carries metadata about
 the extracted code block.
@@ -29,7 +29,7 @@ in the markdown fence.
 
 > `optional` **lang?**: `string`
 
-Defined in: [src/extract-code-block.ts:14](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/extract-code-block.ts#L14)
+Defined in: [src/extract-code-block.ts:14](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/extract-code-block.ts#L14)
 
 The programming language identifier of the code block (e.g., 'ts', 'js').
 It is normalized to lowercase.
@@ -54,7 +54,7 @@ Returns the length of a String object.
 
 > `optional` **meta?**: `string`
 
-Defined in: [src/extract-code-block.ts:18](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/extract-code-block.ts#L18)
+Defined in: [src/extract-code-block.ts:18](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/extract-code-block.ts#L18)
 
 Any additional metadata provided after the language identifier on the fence line.
 
@@ -945,7 +945,7 @@ A string or regular expression to search for.
 
 `string`
 
-A string containing the text to replace. When the [`searchValue`](#replace) is a `RegExp`, all matches are replaced if the `g` flag is set (or only those matches at the beginning, if the `y` flag is also present). Otherwise, only the first match of [`searchValue`](#replace) is replaced.
+A string containing the text to replace. When the `searchValue` is a `RegExp`, all matches are replaced if the `g` flag is set (or only those matches at the beginning, if the `y` flag is also present). Otherwise, only the first match of `searchValue` is replaced.
 
 ##### Returns
 
@@ -991,7 +991,7 @@ A function that returns the replacement text.
 
 Defined in: node\_modules/.pnpm/typescript@5.9.3/node\_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts:248
 
-Passes a string and [`replaceValue`](#replace) to the `[Symbol.replace]` method on [`searchValue`](#replace). This method is expected to implement its own replacement algorithm.
+Passes a string and `replaceValue` to the `[Symbol.replace]` method on `searchValue`. This method is expected to implement its own replacement algorithm.
 
 ##### Parameters
 

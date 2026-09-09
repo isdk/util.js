@@ -6,7 +6,7 @@
 
 # Interface: BinarySemaphoreAcquireOptions
 
-Defined in: [src/async-semaphore.ts:72](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L72)
+Defined in: [src/async-semaphore.ts:72](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L72)
 
 Options for acquiring the semaphore.
 
@@ -26,7 +26,7 @@ Allows extending with additional custom options.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/async-semaphore.ts#L78)
+Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L78)
 
 Optional `AbortSignal` to cancel the acquire operation.
 If the signal is aborted before a token is acquired, the returned Promise will be rejected

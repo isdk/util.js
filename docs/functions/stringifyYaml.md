@@ -8,7 +8,7 @@
 
 > **stringifyYaml**(`content`, `options?`): `string`
 
-Defined in: [src/yaml.ts:103](https://github.com/isdk/util.js/blob/1f53f4ae2e17d0b482cc650ed2bcec0d3ccc20cb/src/yaml.ts#L103)
+Defined in: [src/yaml.ts:103](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/yaml.ts#L103)
 
 Converts a JavaScript object into a YAML string with optional custom tags.
 
