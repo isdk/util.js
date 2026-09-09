@@ -6,7 +6,7 @@
   "bugs": "https://github.com/isdk/util.js/issues",
   "dependencies": {
     "@isdk/common-error": "^0.2.2",
-    "@isdk/glob": "^0.1.1",
+    "@isdk/glob": "^0.1.2",
     "events-ex": "^2.4.3",
     "load-config-file": "^2.1.0",
     "lodash-es": "^4.18.1",
