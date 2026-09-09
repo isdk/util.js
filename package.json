@@ -14,28 +14,27 @@
     "yaml": "^2.9.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
     "@types/chai": "^5",
-    "@types/jest": "^30.0.0",
     "@types/lodash-es": "^4.17.12",
-    "@types/node": "^26",
-    "@vitest/browser": "^4.1.9",
-    "@vitest/browser-playwright": "^4.1.9",
+    "@types/node": "^22.0.0",
+    "@vitest/browser": "^5.0.0",
+    "@vitest/browser-playwright": "^5.0.0",
     "eslint": "^10",
     "eslint-config-prettier": "^10",
-    "playwright": "^1.61.1",
-    "prettier": "^3.8.4",
+    "playwright": "^1.63.0",
+    "prettier": "^3.9.6",
     "shx": "^0.4.0",
-    "terser": "^5.48.0",
+    "terser": "^5.51.2",
     "tsup": "^8.5.1",
-    "tsx": "^4.22.4",
-    "typedoc": "^0.28.19",
-    "typedoc-plugin-markdown": "^4.12.0",
+    "tsx": "^4.23.13",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.13.0",
     "typescript": "^5.7.3",
-    "typescript-eslint": "^8.62.0",
-    "vite": "^8.1.0",
-    "vitest": "^4.1.9"
+    "typescript-eslint": "^8.70.0",
+    "vite": "^8.2.2",
+    "vitest": "^5.0.0"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -83,7 +82,7 @@
     "test:all": "pnpm run test && pnpm run test:smoke && pnpm run test:browser",
     "test:browser": "vitest run --config vitest.browser.config.mjs",
     "test:smoke": "pnpm run build-fast && node test/browser-smoke.spec.mjs",
-    "release": "pnpm run clean && pnpm run build && git add -f docs && git ci -m 'docs: update API docs' && pnpm dlx commit-and-tag-version -s",
+    "release": "pnpm run clean && pnpm run build && git add -f docs && git ci -m 'docs: update API docs' && npx commit-and-tag-version -s",
     "release.alpha": "pnpm run release -- --prerelease alpha"
   },
   "types": "dist/index.d.ts"

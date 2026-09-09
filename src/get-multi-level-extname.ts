@@ -4,19 +4,40 @@
  * @param name - The filename
  * @returns The extension including the dot, or empty string if none
  */
-function extname(name: string): string {
+export function extname(name: string): string {
+  // Find the last path separator to only consider the filename portion
+  const lastSep = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'))
+  const startPart = lastSep + 1
   const i = name.lastIndexOf('.')
-  return i > 0 ? name.slice(i) : ''
+  // Dot must be after the last path separator and not at the start of basename
+  if (i <= lastSep || i === startPart) return ''
+
+  // Nothing after the last dot (trailing dot case)
+  if (i + 1 >= name.length) {
+    // Only basename '..' (exactly two dots, one before the last dot) returns '';
+    // everything else returns '.' (e.g. 'file.', '...', 'a..').
+    if (startPart + 1 === i && name[startPart] === '.') return ''
+    return '.'
+  }
+
+  // Has content after the last dot, e.g. '..filename' → '.filename'
+  return name.slice(i)
 }
 
 /**
  * Strips the extension from a filename.
  * Browser-compatible replacement for `path.basename(name, ext)`.
+ *
+ * NOTE: This function does NOT verify that the given `ext` actually matches
+ * the suffix of `name`. It is designed for internal use within
+ * `getMultiLevelExtname` where `ext` is always the exact result of
+ * `extname()`. External callers should ensure `ext` matches the suffix.
+ *
  * @param name - The filename
  * @param ext - The extension to strip
  * @returns The filename without the extension
  */
-function basename(name: string, ext: string): string {
+export function basename(name: string, ext: string): string {
   return name.slice(0, name.length - ext.length)
 }
 

@@ -675,7 +675,35 @@
       test('registerYamlTag is a function', () => typeof mod.registerYamlTag === 'function')
 
       // ============================================================
-      // 14. MULTI-LEVEL EXTNAME
+      // 14. EXTNAME (browser replacement for path.extname)
+      // ============================================================
+      test('extname is a function', () => typeof mod.extname === 'function')
+      test('extname returns .txt', () => mod.extname('file.txt') === '.txt')
+      test('extname returns empty for no ext', () => mod.extname('Makefile') === '')
+      test('extname returns empty for hidden file', () => mod.extname('.gitignore') === '')
+      test('extname returns .txt for hidden with ext', () => mod.extname('.hidden.txt') === '.txt')
+      test('extname returns .filename for ..filename', () => mod.extname('..filename') === '.filename')
+      test('extname returns . for trailing dot', () => mod.extname('file.') === '.')
+      test('extname returns empty for double-dot', () => mod.extname('..') === '')
+      test('extname returns . for triple-dot', () => mod.extname('...') === '.')
+      test('extname handles relative path', () => mod.extname('../../file.js') === '.js')
+      test('extname handles Windows backslash', () => mod.extname('C:\\Users\\user\\file.txt') === '.txt')
+      test('extname ignores dots in dir names', () => mod.extname('../../dir.name/file.txt') === '.txt')
+      test('extname handles hidden file in Windows path', () => mod.extname('C:\\Users\\user\\.gitignore') === '')
+
+      // ============================================================
+      // 15. BASENAME (strips extension suffix)
+      // ============================================================
+      test('basename is a function', () => typeof mod.basename === 'function')
+      test('basename strips .txt', () => mod.basename('file.txt', '.txt') === 'file')
+      test('basename strips .gz', () => mod.basename('archive.tar.gz', '.gz') === 'archive.tar')
+      test('basename preserves relative path', () => mod.basename('../../file.js', '.js') === '../../file')
+      test('basename preserves Windows path', () => mod.basename('C:\\Users\\user\\file.txt', '.txt') === 'C:\\Users\\user\\file')
+      test('basename preserves dir dots', () => mod.basename('dir.name/file.txt', '.txt') === 'dir.name/file')
+      test('basename with empty ext', () => mod.basename('file.txt', '') === 'file.txt')
+
+      // ============================================================
+      // 16. MULTI-LEVEL EXTNAME
       // ============================================================
       test('getMultiLevelExtname is a function', () => typeof mod.getMultiLevelExtname === 'function')
       test('getMultiLevelExtname level=1 returns .gz', () => mod.getMultiLevelExtname('file.tar.gz') === '.gz')
@@ -692,7 +720,7 @@
       test('getMultiLevelExtname single ext', () => mod.getMultiLevelExtname('file.txt') === '.txt')
 
       // ============================================================
-      // 15. FRONT MATTER
+      // 17. FRONT MATTER
       // ============================================================
       test('parseFrontMatter is a function', () => typeof mod.parseFrontMatter === 'function')
       test('parseFrontMatter works', () => {
@@ -721,7 +749,7 @@
       })
 
       // ============================================================
-      // 16. REMOVE LEADING EMPTY LINES
+      // 18. REMOVE LEADING EMPTY LINES
       // ============================================================
       test('removeLeadingEmptyLines is a function', () => typeof mod.removeLeadingEmptyLines === 'function')
       test('removeLeadingEmptyLines works', () => mod.removeLeadingEmptyLines('\n\n  \nhello') === 'hello')
@@ -740,7 +768,7 @@
       })
 
       // ============================================================
-      // 17. GLOB
+      // 19. GLOB
       // ============================================================
       test('glob is a function', () => typeof mod.glob === 'function')
       // Edge: glob basic match
@@ -751,7 +779,7 @@
       test('glob without rootDir', () => mod.glob('src/index.ts', ['src/*.ts']))
 
       // ============================================================
-      // 18. RATELIMIT
+      // 20. RATELIMIT
       // ============================================================
       await testAsync('RateLimit multiple calls', async () => {
         const limiter = mod.RateLimit(50, { timeUnit: 100 })
