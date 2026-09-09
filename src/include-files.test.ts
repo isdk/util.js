@@ -1,6 +1,6 @@
 // normalizeIncludeFiles.test.ts
 import { describe, it, expect } from 'vitest'
-import { normalizeIncludeFiles, DefaultAllTextFiles } from './include-files'
+import { normalizeIncludeFiles } from './include-files'
 
 describe('normalizeIncludeFiles', () => {
   it('should use default files when no patterns are provided', () => {

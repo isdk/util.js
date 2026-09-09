@@ -154,7 +154,6 @@ describe('sanitizeFilepath (browser)', () => {
 
   it('sanitizes a Windows path', () => {
     const input = 'C:\\Users\\my<file.txt'
-    const expected = 'C:\\Users\\my!file.txt'
     // On Unix, this gets split by \ which becomes the separator
     // The result should have the invalid char replaced
     const result = sanitizeFilepath(input)

@@ -5,6 +5,8 @@ export default defineConfig([
   {
     entry: ['src/index.ts'],
     format: ['cjs', 'esm'],
+    // Use the release config so test files are not typechecked/bundled
+    tsconfig: 'tsconfig.build.json',
     shims: true,
     // splitting: true,
     // sourcemap: true,
@@ -38,6 +40,8 @@ export default defineConfig([
   {
     entry: ['src/browser.ts'],
     format: ['cjs', 'esm'],
+    // Use the release config so test files are not typechecked/bundled
+    tsconfig: 'tsconfig.build.json',
     platform: 'browser',
     // Bundle all dependencies so the output is self-contained in the browser
     noExternal: [/(.*)/],

@@ -74,7 +74,6 @@ describe('SignalGate', () => {
   describe('Reset functionality', () => {
     test('reset should allow re-signaling', async () => {
       const gate = new SignalGate<number>()
-      const resolveCount = 0
 
       gate.signal(1)
       let result = await gate.wait() // Consume initial signal

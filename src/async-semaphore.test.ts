@@ -1,5 +1,4 @@
 import { vi } from 'vitest'
-import { EventEmitter } from 'events-ex'
 import { sleep } from './sleep'
 import { BinarySemaphore, Semaphore } from './async-semaphore'
 import { AbortError } from '@isdk/common-error'
@@ -99,6 +98,7 @@ describe('BinarySemaphore', () => {
     const initFn = vi.fn(() => 't')
     const s = new BinarySemaphore({ capacity: 3, initFn })
 
+    expect(s.pendingCount).toEqual(0)
     expect(initFn).toHaveReturnedTimes(1)
   })
 
