@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.3.12](https://github.com/isdk/util.js/compare/v0.3.11...v0.3.12) (2026-09-09)
+
+
+### Bug Fixes
+
+* **getMultiLevelExtname:** browser-safe extname semantics and export extname/basename ([b9fecbf](https://github.com/isdk/util.js/commit/b9fecbfd8e236207089b8b57f008c97cf4e27143))
+
 ## [0.3.11](https://github.com/isdk/util.js/compare/v0.3.10...v0.3.11) (2026-07-08)
 
 
