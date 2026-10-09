@@ -22,7 +22,8 @@ export async function findPort(
   if (port === undefined || port === 0) {
     currentPort = Math.floor(Math.random() * 65536)
   } else {
-    currentPort = typeof port === 'string' ? parseInt(port, 10) : Math.floor(port)
+    currentPort =
+      typeof port === 'string' ? parseInt(port, 10) : Math.floor(port)
     if (!(currentPort >= 0)) {
       currentPort = Math.floor(Math.random() * 65536)
     }
@@ -32,4 +33,24 @@ export async function findPort(
   }
 
   return currentPort
+}
+
+/**
+ * Browser-compatible stub for reserving a port for a callback.
+ *
+ * There is no TCP stack to bind to, so there is nothing to probe and no race
+ * to recover from: the validated port is handed straight to `fn`. The signature
+ * mirrors the Node implementation so callers can be written portably.
+ *
+ * @param fn - Called with the validated port number.
+ * @param port - The starting port number. Defaults to a random port.
+ * @param options - Accepted but ignored in browser.
+ * @returns Whatever `fn` resolved to.
+ */
+export async function withFreePort<T>(
+  fn: (port: number) => T | Promise<T>,
+  port?: string | number,
+  options?: number | FindPortOptions
+): Promise<T> {
+  return await fn(await findPort(port, options))
 }

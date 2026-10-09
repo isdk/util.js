@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest'
-import { findPort } from './find-port.browser'
+import { findPort, withFreePort } from './find-port.browser'
 
 describe('findPort (browser)', () => {
   // --- Input validation ---
@@ -65,5 +65,41 @@ describe('findPort (browser)', () => {
       expect(port).toBeGreaterThanOrEqual(0)
       expect(port).toBeLessThanOrEqual(65535)
     }
+  })
+})
+
+describe('withFreePort (browser)', () => {
+  test('should hand the validated port to the callback and return its value', async () => {
+    const seen: number[] = []
+    const result = await withFreePort((port) => {
+      seen.push(port)
+      return `bound:${port}`
+    }, 13000)
+
+    expect(seen).toEqual([13000])
+    expect(result).toBe('bound:13000')
+  })
+
+  test('should accept options without affecting the port', async () => {
+    const port = await withFreePort((p) => p, 13300, { host: '127.0.0.1' })
+    expect(port).toBe(13300)
+  })
+
+  test('should hand out a random valid port when no port is given', async () => {
+    const port = await withFreePort((p) => p)
+    expect(port).toBeGreaterThan(0)
+    expect(port).toBeLessThanOrEqual(65535)
+  })
+
+  test('should throw if starting port is out of range', async () => {
+    await expect(withFreePort((p) => p, 70000)).rejects.toThrow(
+      'Port out of range'
+    )
+  })
+
+  test('should propagate callback errors', async () => {
+    await expect(
+      withFreePort(() => Promise.reject(new Error('boom')))
+    ).rejects.toThrow('boom')
   })
 })
