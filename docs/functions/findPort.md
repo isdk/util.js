@@ -8,7 +8,7 @@
 
 > **findPort**(`port`, `options?`): `Promise`\<`number`\>
 
-Defined in: [src/find-port.ts:28](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/find-port.ts#L28)
+Defined in: [src/find-port.ts:50](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/find-port.ts#L50)
 
 Finds an available port.
 
@@ -31,3 +31,16 @@ Either the retry count (number) or an options object.
 `Promise`\<`number`\>
 
 A promise that resolves to the available port number.
+
+## Remarks
+
+The returned number is **advisory**. Availability is confirmed by binding a
+temporary server, which is closed before this function resolves, so between
+that close and the caller's own `listen()` another process can take the port.
+The internal queue only serialises probes **within this process** — vitest
+workers, sibling test runs and unrelated programs are not covered by it.
+
+If the caller does not care which port it gets, pass `0` and let the kernel
+pick one at `listen()` time: that is atomic and has no window at all.
+If the caller must know the number in advance, prefer [withFreePort](withFreePort.md),
+which shrinks the window and recovers from the race instead of failing.

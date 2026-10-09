@@ -6,7 +6,7 @@
 
 # Class: Semaphore
 
-Defined in: [src/async-semaphore.ts:478](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L478)
+Defined in: [src/async-semaphore.ts:478](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L478)
 
 Counting Semaphore implementation.
 
@@ -39,7 +39,7 @@ async function fetchData(id: number) {
 
 > **new Semaphore**(`maxConcurrency`, `options?`): `Semaphore`
 
-Defined in: [src/async-semaphore.ts:493](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L493)
+Defined in: [src/async-semaphore.ts:493](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L493)
 
 Creates a new counting semaphore instance.
 
@@ -75,7 +75,7 @@ If no valid concurrency is specified.
 
 > `protected` **\_activeCount**: `number`
 
-Defined in: [src/async-semaphore.ts:186](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L186)
+Defined in: [src/async-semaphore.ts:186](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L186)
 
 The total count of active (acquired but not released) operations.
 
@@ -89,7 +89,7 @@ The total count of active (acquired but not released) operations.
 
 > `protected` **emitter**: `EventEmitter`
 
-Defined in: [src/async-semaphore.ts:174](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L174)
+Defined in: [src/async-semaphore.ts:174](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L174)
 
 Internal event emitter for coordinating release and dispatch logic.
 
@@ -103,7 +103,7 @@ Internal event emitter for coordinating release and dispatch logic.
 
 > `protected` **free**: [`Deque`](Deque.md)\<`any`\>
 
-Defined in: [src/async-semaphore.ts:482](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L482)
+Defined in: [src/async-semaphore.ts:482](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L482)
 
 Queue of free tokens.
 
@@ -117,7 +117,7 @@ Queue of free tokens.
 
 > `protected` **initTokenFn**: (`token?`) => `void`
 
-Defined in: [src/async-semaphore.ts:182](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L182)
+Defined in: [src/async-semaphore.ts:182](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L182)
 
 Token initialization function.
 
@@ -141,7 +141,7 @@ Token initialization function.
 
 > `readonly` **maxConcurrency**: `number`
 
-Defined in: [src/async-semaphore.ts:480](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L480)
+Defined in: [src/async-semaphore.ts:480](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L480)
 
 The maximum concurrency limit.
 
@@ -151,7 +151,7 @@ The maximum concurrency limit.
 
 > `protected` **paused**: `boolean`
 
-Defined in: [src/async-semaphore.ts:184](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L184)
+Defined in: [src/async-semaphore.ts:184](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L184)
 
 Whether the semaphore is currently paused.
 
@@ -165,7 +165,7 @@ Whether the semaphore is currently paused.
 
 > `protected` `optional` **pauseFn?**: () => `void`
 
-Defined in: [src/async-semaphore.ts:178](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L178)
+Defined in: [src/async-semaphore.ts:178](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L178)
 
 Pause callback invoked when the backlog accumulates.
 
@@ -183,7 +183,7 @@ Pause callback invoked when the backlog accumulates.
 
 > `protected` `optional` **resumeFn?**: () => `void`
 
-Defined in: [src/async-semaphore.ts:180](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L180)
+Defined in: [src/async-semaphore.ts:180](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L180)
 
 Resume callback invoked when capacity becomes available.
 
@@ -201,7 +201,7 @@ Resume callback invoked when capacity becomes available.
 
 > `protected` **useDefaultTokens**: `boolean`
 
-Defined in: [src/async-semaphore.ts:176](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L176)
+Defined in: [src/async-semaphore.ts:176](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L176)
 
 Whether the default token initialization function is being used.
 
@@ -215,7 +215,7 @@ Whether the default token initialization function is being used.
 
 > `readonly` **waiting**: [`Deque`](Deque.md)\<[`SemaphoreTaskItem`](../interfaces/SemaphoreTaskItem.md) \| `undefined`\>
 
-Defined in: [src/async-semaphore.ts:170](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L170)
+Defined in: [src/async-semaphore.ts:170](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L170)
 
 The queue of tasks waiting to acquire the semaphore.
 
@@ -231,7 +231,7 @@ The queue of tasks waiting to acquire the semaphore.
 
 > **get** **activeCount**(): `number`
 
-Defined in: [src/async-semaphore.ts:443](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L443)
+Defined in: [src/async-semaphore.ts:443](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L443)
 
 Gets the total number of active operations.
 
@@ -257,7 +257,7 @@ The total number of active operations.
 
 > **get** **pendingCount**(): `number`
 
-Defined in: [src/async-semaphore.ts:452](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L452)
+Defined in: [src/async-semaphore.ts:452](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L452)
 
 Gets the number of callers currently waiting in the queue.
 
@@ -277,7 +277,7 @@ The number of pending Promises.
 
 > **\_dispatchTask**(`task`, `options?`): `void`
 
-Defined in: [src/async-semaphore.ts:289](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L289)
+Defined in: [src/async-semaphore.ts:289](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L289)
 
 **`Internal`**
 
@@ -311,7 +311,7 @@ Options passed during release.
 
 > **\_newReleaser**(`options?`): [`BinarySemaphoreReleaserFunc`](../interfaces/BinarySemaphoreReleaserFunc.md)
 
-Defined in: [src/async-semaphore.ts:267](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L267)
+Defined in: [src/async-semaphore.ts:267](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L267)
 
 **`Internal`**
 
@@ -342,7 +342,7 @@ A callable release function.
 
 > **abort**(`reason?`): `void`
 
-Defined in: [src/async-semaphore.ts:426](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L426)
+Defined in: [src/async-semaphore.ts:426](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L426)
 
 Aborts all waiting tasks.
 
@@ -370,7 +370,7 @@ The reason for aborting.
 
 > **acquire**(`options?`): `Promise`\<[`BinarySemaphoreReleaserFunc`](../interfaces/BinarySemaphoreReleaserFunc.md)\>
 
-Defined in: [src/async-semaphore.ts:348](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L348)
+Defined in: [src/async-semaphore.ts:348](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L348)
 
 Acquires the semaphore.
 
@@ -408,7 +408,7 @@ A Promise that resolves to a release function (`BinarySemaphoreReleaserFunc`).
 
 > **drain**(): `Promise`\<`any`[]\>
 
-Defined in: [src/async-semaphore.ts:578](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L578)
+Defined in: [src/async-semaphore.ts:578](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L578)
 
 Drains all concurrent slots, ensuring no other operations are running.
 
@@ -430,7 +430,7 @@ A Promise resolving to an array of all acquired tokens.
 
 > **init**(`options`): `void`
 
-Defined in: [src/async-semaphore.ts:253](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L253)
+Defined in: [src/async-semaphore.ts:253](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L253)
 
 Initializes event listeners. Called in the constructor.
 
@@ -456,7 +456,7 @@ Configuration options.
 
 > **initFree**(`options`): `void`
 
-Defined in: [src/async-semaphore.ts:516](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L516)
+Defined in: [src/async-semaphore.ts:516](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L516)
 
 Initializes the token pool, filling it to the maximum concurrency.
 
@@ -482,7 +482,7 @@ Configuration options.
 
 > **lock**(`options?`): `any`
 
-Defined in: [src/async-semaphore.ts:567](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L567)
+Defined in: [src/async-semaphore.ts:567](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L567)
 
 Takes a token from the free token pool.
 
@@ -510,7 +510,7 @@ A token if the pool is not empty, otherwise `undefined`.
 
 > **onReleased**(`options?`): `void`
 
-Defined in: [src/async-semaphore.ts:233](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L233)
+Defined in: [src/async-semaphore.ts:233](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L233)
 
 Internal handler executed when the semaphore is released.
 Checks the waiting queue: if there is a task, dispatches the token to it;
@@ -538,7 +538,7 @@ Release options, may include a token.
 
 > **release**(`options?`): `void`
 
-Defined in: [src/async-semaphore.ts:401](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L401)
+Defined in: [src/async-semaphore.ts:401](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L401)
 
 Releases the semaphore, incrementing available execution slots.
 
@@ -567,7 +567,7 @@ Release options.
 
 > **tryAcquire**(`options?`): `any`
 
-Defined in: [src/async-semaphore.ts:535](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L535)
+Defined in: [src/async-semaphore.ts:535](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L535)
 
 Attempts to acquire a token, including the readiness check.
 
@@ -597,7 +597,7 @@ A token, a Promise (when the readiness check is async), or `undefined`.
 
 > **unlock**(`token?`): `void`
 
-Defined in: [src/async-semaphore.ts:558](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L558)
+Defined in: [src/async-semaphore.ts:558](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L558)
 
 Returns a token to the free token pool.
 

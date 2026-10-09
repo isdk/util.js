@@ -6,7 +6,7 @@
 
 # Class: ConfigFile
 
-Defined in: [src/config-file.ts:64](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L64)
+Defined in: [src/config-file.ts:64](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L64)
 
 Represents a configuration file utility class that provides methods to load and save configuration files.
 It supports multiple file formats such as YAML, JSON, etc., by registering corresponding parsers and stringifiers.
@@ -45,7 +45,7 @@ console.log(config); // Output: { key: 'value' }
 
 > `static` **stringifys**: `Record`\<`string`, [`StringifyFunc`](../type-aliases/StringifyFunc.md)\> = `{}`
 
-Defined in: [src/config-file.ts:68](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L68)
+Defined in: [src/config-file.ts:68](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L68)
 
 A record of registered stringify functions for different file extensions.
 
@@ -55,7 +55,7 @@ A record of registered stringify functions for different file extensions.
 
 > `static` **existsSync**(`filename`, `options?`): `boolean`
 
-Defined in: [src/config-file.ts:160](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L160)
+Defined in: [src/config-file.ts:160](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L160)
 
 Checks if a configuration file exists at the specified path.
 
@@ -104,7 +104,7 @@ console.log(existsWithExt); // true or false
 
 > `static` **loadSync**(`filename`, `options?`): `any`
 
-Defined in: [src/config-file.ts:109](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L109)
+Defined in: [src/config-file.ts:109](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L109)
 
 Loads a configuration file based on the provided filename and options.
 
@@ -141,7 +141,7 @@ console.log(config); // Output: { key: 'value' }
 
 > `static` **register**(`extname`, `parser`, `stringify`): `void`
 
-Defined in: [src/config-file.ts:82](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L82)
+Defined in: [src/config-file.ts:82](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L82)
 
 Registers a parser and stringifier for specific file extensions.
 
@@ -181,7 +181,7 @@ ConfigFile.register(['.json'], JSON.parse, (obj) => JSON.stringify(obj, null, 2)
 
 > `static` **saveSync**(`filename`, `config`, `options?`): `string`
 
-Defined in: [src/config-file.ts:126](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/config-file.ts#L126)
+Defined in: [src/config-file.ts:126](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/config-file.ts#L126)
 
 Saves a configuration object to a file with the specified filename and options.
 

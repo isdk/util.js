@@ -6,7 +6,7 @@
 
 # Class: IntSet
 
-Defined in: [src/intset.ts:23](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L23)
+Defined in: [src/intset.ts:23](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L23)
 
 Represents a set of non-negative integers using a bit field.
 
@@ -31,7 +31,7 @@ console.log(set.has(2)); // false
 
 > **new IntSet**(`bitField?`): `IntSet`
 
-Defined in: [src/intset.ts:81](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L81)
+Defined in: [src/intset.ts:81](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L81)
 
 Creates a new IntSet instance.
 
@@ -53,7 +53,7 @@ Initial bit field value. Defaults to 0 (empty set).
 
 > **add**(`flag`): `IntSet`
 
-Defined in: [src/intset.ts:89](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L89)
+Defined in: [src/intset.ts:89](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L89)
 
 Adds an element to the set.
 
@@ -76,7 +76,7 @@ The flag value representing the bit position to set.
 
 > **clear**(): `IntSet`
 
-Defined in: [src/intset.ts:117](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L117)
+Defined in: [src/intset.ts:117](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L117)
 
 Clears all elements from the set.
 
@@ -90,7 +90,7 @@ Clears all elements from the set.
 
 > **delete**(`flag`): `IntSet`
 
-Defined in: [src/intset.ts:99](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L99)
+Defined in: [src/intset.ts:99](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L99)
 
 Removes an element from the set.
 
@@ -112,7 +112,7 @@ The flag value representing the bit position to set. 0 represents the 0th bit
 
 > **has**(`flag`): `boolean`
 
-Defined in: [src/intset.ts:110](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L110)
+Defined in: [src/intset.ts:110](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L110)
 
 Determines whether an element is in the set.
 
@@ -136,7 +136,7 @@ true if the element is in the set; otherwise, false.
 
 > **toJSON**(): `number`
 
-Defined in: [src/intset.ts:142](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L142)
+Defined in: [src/intset.ts:142](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L142)
 
 Returns the bit field value for JSON serialization.
 
@@ -152,7 +152,7 @@ The internal bit field number.
 
 > **toString**(): `string`
 
-Defined in: [src/intset.ts:134](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L134)
+Defined in: [src/intset.ts:134](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L134)
 
 Returns the string representation of the bit field.
 
@@ -168,7 +168,7 @@ The bit field value as a decimal string.
 
 > **valueOf**(): `number`
 
-Defined in: [src/intset.ts:126](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L126)
+Defined in: [src/intset.ts:126](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L126)
 
 Returns the raw bit field value.
 
@@ -184,7 +184,7 @@ The internal bit field number.
 
 > `static` **add**(`bitField`, `flag`): `number`
 
-Defined in: [src/intset.ts:55](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L55)
+Defined in: [src/intset.ts:55](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L55)
 
 Adds a flag to the given bit field and returns the new bit field.
 
@@ -221,7 +221,7 @@ console.log(bits.toString(2)); // '1000' (bit 3 set)
 
 > `static` **delete**(`bitField`, `flag`): `number`
 
-Defined in: [src/intset.ts:73](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L73)
+Defined in: [src/intset.ts:73](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L73)
 
 Removes a flag from the given bit field and returns the new bit field.
 
@@ -259,7 +259,7 @@ console.log(cleared.toString(2)); // '10001' (bit 2 cleared)
 
 > `static` **has**(`bitField`, `flag`): `boolean`
 
-Defined in: [src/intset.ts:38](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/intset.ts#L38)
+Defined in: [src/intset.ts:38](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/intset.ts#L38)
 
 Checks whether a specific flag is set in the given bit field.
 

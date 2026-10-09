@@ -78,4 +78,5 @@
 - [toPascalCase](functions/toPascalCase.md)
 - [traverseFolder](functions/traverseFolder.md)
 - [traverseFolderSync](functions/traverseFolderSync.md)
+- [withFreePort](functions/withFreePort.md)
 - [yieldExec](functions/yieldExec.md)

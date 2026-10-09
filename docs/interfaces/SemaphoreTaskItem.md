@@ -6,7 +6,7 @@
 
 # Interface: SemaphoreTaskItem
 
-Defined in: [src/async-semaphore.ts:131](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L131)
+Defined in: [src/async-semaphore.ts:131](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L131)
 
 Structure of an internal waiting task item.
 
@@ -26,7 +26,7 @@ Allows extending with additional custom options.
 
 > **reject**: (`reason?`) => `void`
 
-Defined in: [src/async-semaphore.ts:139](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L139)
+Defined in: [src/async-semaphore.ts:139](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L139)
 
 Reject function called when acquisition fails (e.g., on abort).
 
@@ -46,7 +46,7 @@ Reject function called when acquisition fails (e.g., on abort).
 
 > **resolve**: (`value`) => `void`
 
-Defined in: [src/async-semaphore.ts:135](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L135)
+Defined in: [src/async-semaphore.ts:135](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L135)
 
 Resolve function called on successful acquisition, receiving the release function.
 
@@ -66,7 +66,7 @@ Resolve function called on successful acquisition, receiving the release functio
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L78)
+Defined in: [src/async-semaphore.ts:78](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L78)
 
 Optional `AbortSignal` to cancel the acquire operation.
 If the signal is aborted before a token is acquired, the returned Promise will be rejected
@@ -82,6 +82,6 @@ with an `AbortError`.
 
 > `optional` **token?**: `any`
 
-Defined in: [src/async-semaphore.ts:143](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/async-semaphore.ts#L143)
+Defined in: [src/async-semaphore.ts:143](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/async-semaphore.ts#L143)
 
 Token associated with this task.

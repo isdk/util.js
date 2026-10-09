@@ -6,7 +6,7 @@
 
 # Class: Deque\<T\>
 
-Defined in: [src/deque.ts:48](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L48)
+Defined in: [src/deque.ts:48](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L48)
 
 A double-ended queue (deque) implementation using a circular buffer.
 
@@ -47,7 +47,7 @@ The type of elements stored in the deque.
 
 > **new Deque**\<`T`\>(`capacity?`, `disableAutoResize?`): `Deque`\<`T`\>
 
-Defined in: [src/deque.ts:74](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L74)
+Defined in: [src/deque.ts:74](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L74)
 
 Creates a new Deque instance.
 
@@ -286,7 +286,7 @@ Defined in: node\_modules/.pnpm/typescript@5.9.3/node\_modules/typescript/lib/li
 
 > **get** **size**(): `number`
 
-Defined in: [src/deque.ts:236](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L236)
+Defined in: [src/deque.ts:236](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L236)
 
 Gets the number of elements in the deque.
 
@@ -357,7 +357,7 @@ The zero-based index of the desired code unit. A negative index will count back 
 
 > **clear**(): `void`
 
-Defined in: [src/deque.ts:321](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L321)
+Defined in: [src/deque.ts:321](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L321)
 
 Removes all elements from the deque.
 
@@ -904,7 +904,7 @@ An object to which the this keyword can refer in the callbackfn function. If thi
 
 > **get**(`index`): `T` \| `undefined`
 
-Defined in: [src/deque.ts:255](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L255)
+Defined in: [src/deque.ts:255](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L255)
 
 Retrieves an element by its logical index in the deque.
 
@@ -1002,7 +1002,7 @@ The array index at which to begin the search. If fromIndex is omitted, the searc
 
 > **isEmpty**(): `boolean`
 
-Defined in: [src/deque.ts:345](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L345)
+Defined in: [src/deque.ts:345](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L345)
 
 Checks whether the deque has no elements.
 
@@ -1141,7 +1141,7 @@ An object to which the this keyword can refer in the callbackfn function. If thi
 
 > **peekBack**(): `T` \| `undefined`
 
-Defined in: [src/deque.ts:281](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L281)
+Defined in: [src/deque.ts:281](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L281)
 
 Returns the element at the back of the deque without removing it.
 
@@ -1164,7 +1164,7 @@ console.log(deque.peekBack()); // 3
 
 > **peekFront**(): `T` \| `undefined`
 
-Defined in: [src/deque.ts:301](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L301)
+Defined in: [src/deque.ts:301](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L301)
 
 Returns the element at the front of the deque without removing it.
 
@@ -1187,7 +1187,7 @@ console.log(deque.peekFront()); // 1
 
 > **pop**(`skipNull?`): `T` \| `undefined`
 
-Defined in: [src/deque.ts:166](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L166)
+Defined in: [src/deque.ts:166](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L166)
 
 Removes and returns the element at the back of the deque.
 
@@ -1237,7 +1237,7 @@ mixedDeque.pop(false); // null (explicitly not skipping)
 
 > **push**(`item`): `number`
 
-Defined in: [src/deque.ts:103](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L103)
+Defined in: [src/deque.ts:103](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L103)
 
 Adds an element to the back of the deque.
 
@@ -1450,7 +1450,7 @@ If initialValue is specified, it is used as the initial value to start the accum
 
 > **removeAt**(`index`): `T` \| `undefined`
 
-Defined in: [src/deque.ts:354](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L354)
+Defined in: [src/deque.ts:354](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L354)
 
 Removes the element at the specified index.
 
@@ -1493,7 +1493,7 @@ This method mutates the array and returns a reference to the same array.
 
 > **shift**(`skipNull?`): `T` \| `undefined`
 
-Defined in: [src/deque.ts:206](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L206)
+Defined in: [src/deque.ts:206](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L206)
 
 Removes and returns the element at the front of the deque.
 
@@ -1786,7 +1786,7 @@ Returns a string representation of an array.
 
 > **unshift**(`item`): `number`
 
-Defined in: [src/deque.ts:130](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/deque.ts#L130)
+Defined in: [src/deque.ts:130](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/deque.ts#L130)
 
 Adds an element to the front of the deque.
 

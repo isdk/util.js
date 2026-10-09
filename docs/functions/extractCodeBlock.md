@@ -8,7 +8,7 @@
 
 > **extractCodeBlock**(`text`, `langOrOptions?`): `string` \| [`CodeString`](../interfaces/CodeString.md) \| (`string` \| [`CodeString`](../interfaces/CodeString.md))[]
 
-Defined in: [src/extract-code-block.ts:199](https://github.com/isdk/util.js/blob/475c9b7c0fd3021ad878f0cd90721b4d517b8ba5/src/extract-code-block.ts#L199)
+Defined in: [src/extract-code-block.ts:199](https://github.com/isdk/util.js/blob/2b04707fc00552792c91cb2a6ef83e6bc2b965d9/src/extract-code-block.ts#L199)
 
 Extracts fenced code block(s) from the input `text`, with support for nested path selectors.
 
