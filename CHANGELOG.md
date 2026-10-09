@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.3.13](https://github.com/isdk/util/compare/v0.3.12...v0.3.13) (2026-10-09)
+
+### Features
+
+* **find-port:** add withFreePort so callers can survive the probe/listen race ([2b04707](https://github.com/isdk/util/commit/2b04707fc00552792c91cb2a6ef83e6bc2b965d9))
+
 ## [0.3.12](https://github.com/isdk/util.js/compare/v0.3.11...v0.3.12) (2026-09-09)
 
 
