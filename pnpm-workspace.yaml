@@ -1,7 +1,7 @@
-overrides:
-  "inherits-ex": "file:/~/Documents/mywork/public/inherits-ex.js"
-  "util-ex": "file:/~/Documents/mywork/public/util-ex.js"
-  "custom-ability": "file:/~/Documents/mywork/public/custom-ability.js"
+# overrides:
+#   "inherits-ex": "file:/~/Documents/mywork/public/inherits-ex.js"
+#   "util-ex": "file:/~/Documents/mywork/public/util-ex.js"
+#   "custom-ability": "file:/~/Documents/mywork/public/custom-ability.js"
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:

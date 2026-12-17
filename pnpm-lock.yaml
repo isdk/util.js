@@ -4,11 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  inherits-ex: file:/~/Documents/mywork/public/inherits-ex.js
-  util-ex: file:/~/Documents/mywork/public/util-ex.js
-  custom-ability: file:/~/Documents/mywork/public/custom-ability.js
-
 importers:
 
   .:
@@ -29,8 +24,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       util-ex:
-        specifier: file:/~/Documents/mywork/public/util-ex.js
-        version: file:../../util-ex.js
+        specifier: ^2.7.1
+        version: 2.7.1
       yaml:
         specifier: ^2.9.0
         version: 2.9.0
@@ -1029,8 +1024,8 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
-  custom-ability@file:../../custom-ability.js:
-    resolution: {directory: ../../custom-ability.js, type: directory}
+  custom-ability@2.3.1:
+    resolution: {integrity: sha512-Kbn2Ex1rMxgzM0xMjyN7TAq+sY+Kp8Zgvkib+jSXcRabBqLrNqVuIk942vMBmzTrV7OKXYoPYMWjJtiCzYdaOA==}
     engines: {node: '>=12'}
 
   debug@4.4.0:
@@ -1275,8 +1270,8 @@ packages:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
     engines: {node: '>=0.8.19'}
 
-  inherits-ex@file:../../inherits-ex.js:
-    resolution: {directory: ../../inherits-ex.js, type: directory}
+  inherits-ex@2.2.2:
+    resolution: {integrity: sha512-WTRsg3kQbRfU3kEapCFU2dTAdQ7d7fKaMYCeUm8sLR2Xf1nKSNOU5CkC8y2yRxkAcbPSAujsOfG1+smBQlEJJw==}
     engines: {node: '>=12'}
 
   interpret@1.4.0:
@@ -1917,8 +1912,8 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  util-ex@file:../../util-ex.js:
-    resolution: {directory: ../../util-ex.js, type: directory}
+  util-ex@2.7.1:
+    resolution: {integrity: sha512-LPLxd3cCQXpqGRhu31nvXQ+JlAQpy+oyP4J0z9M1SJkSKWXL+bd76INn3JXh9YEpyUMeBrOaKYfwS7cr1YFE6Q==}
     engines: {node: '>=8'}
 
   vite@8.2.2:
@@ -2666,7 +2661,7 @@ snapshots:
 
   abstract-error@2.0.0:
     dependencies:
-      inherits-ex: file:../../inherits-ex.js
+      inherits-ex: 2.2.2
 
   acorn-jsx@5.3.2(acorn@8.15.0):
     dependencies:
@@ -2780,10 +2775,10 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  custom-ability@file:../../custom-ability.js:
+  custom-ability@2.3.1:
     dependencies:
-      inherits-ex: file:../../inherits-ex.js
-      util-ex: file:../../util-ex.js
+      inherits-ex: 2.2.2
+      util-ex: 2.7.1
 
   debug@4.4.0:
     dependencies:
@@ -2953,8 +2948,8 @@ snapshots:
 
   events-ex@2.4.3:
     dependencies:
-      custom-ability: file:../../custom-ability.js
-      util-ex: file:../../util-ex.js
+      custom-ability: 2.3.1
+      util-ex: 2.7.1
 
   execa@1.0.0:
     dependencies:
@@ -3072,7 +3067,7 @@ snapshots:
 
   imurmurhash@0.1.4: {}
 
-  inherits-ex@file:../../inherits-ex.js: {}
+  inherits-ex@2.2.2: {}
 
   interpret@1.4.0: {}
 
@@ -3186,7 +3181,7 @@ snapshots:
     dependencies:
       path.js: 2.0.1
       promise-sequence: 2.0.0
-      util-ex: file:../../util-ex.js
+      util-ex: 2.7.1
 
   load-tsconfig@0.2.5: {}
 
@@ -3321,8 +3316,8 @@ snapshots:
 
   path.js@2.0.1:
     dependencies:
-      inherits-ex: file:../../inherits-ex.js
-      util-ex: file:../../util-ex.js
+      inherits-ex: 2.2.2
+      util-ex: 2.7.1
 
   pathe@2.0.3: {}
 
@@ -3660,9 +3655,9 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  util-ex@file:../../util-ex.js:
+  util-ex@2.7.1:
     dependencies:
-      inherits-ex: file:../../inherits-ex.js
+      inherits-ex: 2.2.2
 
   vite@8.2.2(@types/node@22.20.1)(esbuild@0.27.2)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.0):
     dependencies:
